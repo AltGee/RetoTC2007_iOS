@@ -184,7 +184,7 @@ struct TopBar : View {
             HStack {
                 Text("Preferencias")
                     .font(.largeTitle)
-                    .fontWeight(.semibold)
+                    .fontWeight(.bold)
                 Spacer()
                 Image(systemName: "bell")
                     .font(.title)

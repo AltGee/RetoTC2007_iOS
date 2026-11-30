@@ -46,20 +46,14 @@ struct AnnouncementsView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 HStack {
-                    Image("logo_fer")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 40, height: 40)
-
                     Text("Anuncios")
-                        .font(.title2)
+                        .font(.largeTitle)
                         .fontWeight(.bold)
 
                     Spacer()
 
                     Image(systemName: "bell")
-                        .font(.title2)
-                        .bold()
+                        .font(.title)
                 }
                 .padding()
 

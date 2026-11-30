@@ -19,7 +19,7 @@ struct MainTabView: View {
                     AnnouncementsView()
 
                 case .inicio:
-                    Text("Inicio")
+                    HomeView()
 
                 case .preferencias:
                     PreferenceView(
