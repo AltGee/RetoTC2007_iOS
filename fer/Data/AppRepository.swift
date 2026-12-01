@@ -3,7 +3,6 @@
 //  fer
 //
 //  Swift version of AppRepository.kt (Android). Same collections, same queries.
-//  Needs the FirebaseFirestore package (see PASOS_IOS.md).
 //
 
 import Foundation
