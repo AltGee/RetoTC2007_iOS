@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4ADB1EAA30BF4C6B0060A4E4 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 4ADB1EA930BF4C6B0060A4E4 /* FirebaseFirestore */; };
+		4ADB1EAC30BF4C6B0060A4E4 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 4ADB1EAB30BF4C6B0060A4E4 /* FirebaseMessaging */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		4A86772230B7AC48000842EC /* fer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = fer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -36,6 +41,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4ADB1EAC30BF4C6B0060A4E4 /* FirebaseMessaging in Frameworks */,
+				4ADB1EAA30BF4C6B0060A4E4 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +85,8 @@
 			);
 			name = fer;
 			packageProductDependencies = (
+				4ADB1EA930BF4C6B0060A4E4 /* FirebaseFirestore */,
+				4ADB1EAB30BF4C6B0060A4E4 /* FirebaseMessaging */,
 			);
 			productName = fer;
 			productReference = 4A86772230B7AC48000842EC /* fer.app */;
@@ -107,6 +116,9 @@
 			);
 			mainGroup = 4A86771930B7AC48000842EC;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4ADB1EA830BF4C6B0060A4E4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4A86772330B7AC48000842EC /* Products */;
 			projectDirPath = "";
@@ -343,6 +355,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4ADB1EA830BF4C6B0060A4E4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4ADB1EA930BF4C6B0060A4E4 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4ADB1EA830BF4C6B0060A4E4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		4ADB1EAB30BF4C6B0060A4E4 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4ADB1EA830BF4C6B0060A4E4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 4A86771A30B7AC48000842EC /* Project object */;
 }
