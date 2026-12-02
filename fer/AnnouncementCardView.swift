@@ -2,7 +2,7 @@
 import SwiftUI
 
 struct AnnouncementCardView: View {
-    let announcement: Announcement
+    let announcement: Post
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -13,7 +13,7 @@ struct AnnouncementCardView: View {
 
                 Spacer()
 
-                Text(announcement.date)
+                Text(announcement.relativeDate)
                     .font(.caption)
                     .foregroundColor(.gray)
             }
@@ -23,11 +23,17 @@ struct AnnouncementCardView: View {
                 .foregroundColor(.gray)
                 .lineLimit(2)
 
-            Image(announcement.image)
-                .resizable()
-                .scaledToFill()
+            if let link = announcement.linkImg {
+                AsyncImage(url: URL(string: link)) { image in
+                    image 
+                        .resizable()
+                        .scaledToFill()
+                } placeholder: {
+                    Color.gray.opacity(0.2)
+                }
                 .frame(height: 180)
-                .clipShape(RoundedRectangle(cornerRadius: 15))
+                    .clipShape(RoundedRectangle(cornerRadius: 15))
+            }
 
             Divider()
         }
@@ -37,13 +43,15 @@ struct AnnouncementCardView: View {
 
 #Preview {
     AnnouncementCardView(
-        announcement: Announcement(
-            id: 1,
+        announcement: Post(
+            id: "demo",
             title: "Renovación",
-            category: "Becarios",
-            date: "Hace un día",
             description: "Ya puedes renovar",
-            image: "convocatoria"
+            linkImg: nil,
+            type: .scholarship,
+            publishedAt: Date(),
+            expiresAt: nil,
+            attachments: []
         )
     )
     .padding()

@@ -17,6 +17,9 @@ struct ferApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .task{
+                    try? await AppRepository().registerAppOpen()
+                }
         }
     }
 }
