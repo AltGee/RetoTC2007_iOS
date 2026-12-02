@@ -5,8 +5,11 @@
 import SwiftUI
 
 struct HomeView: View {
+
     @State private var posts: [Post] = []
     private let repository = AppRepository()
+
+    @Binding var notifications: [NotificationItem]
 
     var body: some View {
 
@@ -73,9 +76,7 @@ struct HomeView: View {
 
             Spacer()
 
-            Image(systemName: "bell")
-                .font(.title2)
-                .foregroundStyle(Color.ferOnSurface)
+            NotificationBell(notifications: $notifications)
         }
         .padding(.top, 8)
     }
@@ -206,5 +207,5 @@ struct HomeCard: View {
 }
 
 #Preview {
-    HomeView()
+    HomeView(notifications: .constant(NotificationItem.samples))
 }

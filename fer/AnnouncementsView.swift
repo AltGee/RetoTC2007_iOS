@@ -6,6 +6,7 @@ struct AnnouncementsView: View {
     @State private var posts: [Post] = []
     private let repository = AppRepository()
 
+    @Binding var notifications: [NotificationItem]
 
     var body: some View {
         NavigationStack {
@@ -17,8 +18,7 @@ struct AnnouncementsView: View {
 
                     Spacer()
 
-                    Image(systemName: "bell")
-                        .font(.title)
+                    NotificationBell(notifications: $notifications)
                 }
                 .padding()
 
@@ -62,5 +62,5 @@ struct AnnouncementsView: View {
 }
 
 #Preview {
-    AnnouncementsView()
+    AnnouncementsView(notifications: .constant(NotificationItem.samples))
 }
