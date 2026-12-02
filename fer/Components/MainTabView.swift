@@ -11,20 +11,24 @@ import SwiftUI
 struct MainTabView: View {
     @State private var seleccion: AppTab = .anuncios
 
+    // Notifications shared by Inicio and Anuncios, so "read" stays in sync between both.
+    @State private var notifications: [NotificationItem] = NotificationItem.samples
+
     var body: some View {
         VStack(spacing: 0) {
             Group {
                 switch seleccion {
                 case .anuncios:
-                    AnnouncementsView()
+                    AnnouncementsView(notifications: $notifications)
 
                 case .inicio:
-                    HomeView()
+                    HomeView(notifications: $notifications)
 
                 case .preferencias:
                     PreferenceView(
                         showDummtTopBar: true,
-                        showDummyBottomBar: false
+                        showDummyBottomBar: false,
+                        notifications: $notifications
                     )
                 }
             }

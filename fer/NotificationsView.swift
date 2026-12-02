@@ -61,7 +61,7 @@ struct NotificationsView: View {
     
     private func handleTap(on tappedItem: NotificationItem){
         if let index = items.firstIndex(where: { $0.id == tappedItem.id}) {
-            items[index].isRead == true
+            items[index].isRead = true
             selectedItem = items[index]
         } else {
             selectedItem = tappedItem

@@ -38,7 +38,9 @@ struct NotificationCardView: View {
                         
                         Spacer()
                         
-                        Text(item.creationDate, format: .dateTime.day().month(.abbreviated).year())
+                        // Always in Spanish ("2 dic 2026"), no matter the phone's language.
+                        // It is turned into a String first: Text(date, format:) ignores .locale and uses the phone's language.
+                        Text(item.creationDate.formatted(.dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "es_MX"))))
                             .font(.caption)
                             .foregroundColor(Color.ferOnSurfaceVariant)
                         
@@ -92,7 +94,9 @@ struct NotificationDetailSheet: View {
                         .font(.openSansBold(18))
                         .foregroundColor(Color.ferOnSurface)
                     
-                    Text(item.creationDate, format: .dateTime.day().month(.abbreviated).year())
+                    // Always in Spanish ("2 dic 2026"), no matter the phone's language.
+                    // It is turned into a String first: Text(date, format:) ignores .locale and uses the phone's language.
+                    Text(item.creationDate.formatted(.dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "es_MX"))))
                         .font(.openSansRegular(12))
                         .foregroundColor(Color.ferOnSurfaceVariant)
                 }

@@ -4,6 +4,9 @@ import SwiftUI
 struct AnnouncementsView: View {
     @State private var selection = 0
 
+    // Shared notifications, used by the bell in the header.
+    @Binding var notifications: [NotificationItem]
+
     let scholarAnnouncements = [
         Announcement(
             id: 1,
@@ -52,8 +55,7 @@ struct AnnouncementsView: View {
 
                     Spacer()
 
-                    Image(systemName: "bell")
-                        .font(.title)
+                    NotificationBell(notifications: $notifications)
                 }
                 .padding()
 
@@ -88,5 +90,5 @@ struct AnnouncementsView: View {
 }
 
 #Preview {
-    AnnouncementsView()
+    AnnouncementsView(notifications: .constant(NotificationItem.samples))
 }

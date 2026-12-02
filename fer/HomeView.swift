@@ -6,6 +6,9 @@ import SwiftUI
 
 struct HomeView: View {
 
+    // Shared notifications, used by the bell in the header.
+    @Binding var notifications: [NotificationItem]
+
     // Sample data
     let announcements = [
         Announcement(
@@ -105,9 +108,7 @@ struct HomeView: View {
 
             Spacer()
 
-            Image(systemName: "bell")
-                .font(.title2)
-                .foregroundStyle(Color.ferOnSurface)
+            NotificationBell(notifications: $notifications)
         }
         .padding(.top, 8)
     }
@@ -228,5 +229,5 @@ struct HomeCard: View {
 }
 
 #Preview {
-    HomeView()
+    HomeView(notifications: .constant(NotificationItem.samples))
 }
