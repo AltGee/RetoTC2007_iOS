@@ -12,7 +12,8 @@ struct MainTabView: View {
     @State private var seleccion: AppTab = .anuncios
 
     // Notifications shared by Inicio and Anuncios, so "read" stays in sync between both.
-    @State private var notifications: [NotificationItem] = NotificationItem.samples
+    @State private var notifications: [NotificationItem] = []
+    private let repository = AppRepository()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -36,7 +37,20 @@ struct MainTabView: View {
 
             FerTabBar(seleccion: $seleccion)
         }
+        .task {
+            await loadNotifications()
+        }
     }
+
+    func loadNotifications() async {
+        do {
+            let list = try await repository.getNotifications()
+            notifications = list.map { NotificationItem(from: $0) }
+        } catch {
+            print("Error loading notifications: \(error)")
+        }
+    }
+
 }
 
 #Preview {
