@@ -20,9 +20,11 @@ struct NotificationCardView: View {
         Button(action: onTap) {
             HStack(alignment: .top, spacing: 12){
                 ZStack{
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(isUnread ? Color.ferPrimaryContainer : Color.ferSurface)
-                        .frame(width: 40,height: 60)
+                    // Round icon background (same shape as the one in the detail sheet).
+                    // Read cards are ferSurface, so their circle uses ferBackground to stay visible.
+                    Circle()
+                        .fill(isUnread ? Color.ferPrimaryContainer : Color.ferBackground)
+                        .frame(width: 44, height: 44)
                     
                     Image(systemName: item.icon)
                         .font(.system(size:16, weight: .semibold))
@@ -61,12 +63,8 @@ struct NotificationCardView: View {
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(isUnread ? Color.ferPrimaryContainer.opacity(0.45) : Color.ferSurface)
+            // No border: the background color alone marks the card (and unread ones are tinted).
             .clipShape(RoundedRectangle(cornerRadius: 14))
-            .overlay(
-                RoundedRectangle(cornerRadius: 14)
-                    .stroke(isUnread ? Color.ferPrimary.opacity(0.25) : Color.ferOutlineVariant, lineWidth: 1
-                           )
-            )
         }
         .buttonStyle(.plain)
     }
