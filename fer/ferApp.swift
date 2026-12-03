@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import UIKit   // For UIView.setAnimationsEnabled ("Reducir el movimiento").
 import FirebaseCore
 
 @main
@@ -17,6 +18,9 @@ struct ferApp: App {
 
     // Text size chosen in Preferencias (Normal / Grande / Muy Grande). Same key as PreferenceView.
     @AppStorage("textSize") private var textSize = AppTextSize.normal
+
+    // "Reducir el movimiento" switch in Preferencias. Same key as PreferenceView.
+    @AppStorage("reduceMotion") private var reduceMotion = false
 
     init() {
         FirebaseApp.configure()
@@ -31,6 +35,23 @@ struct ferApp: App {
                 .preferredColorScheme(appearance.colorScheme)
                 // Applies the chosen text size to every text style and .scaledFont in the app.
                 .dynamicTypeSize(textSize.range)
+                // When "Reducir el movimiento" is on, every SwiftUI change happens at once:
+                // this removes the animation of any withAnimation or .animation in the app.
+                .transaction { transaction in
+                    if reduceMotion {
+                        transaction.animation = nil
+                        transaction.disablesAnimations = true
+                    }
+                }
+                // The line above only reaches SwiftUI. Pushing a screen, opening a sheet or an
+                // alert is drawn by UIKit underneath, so we also switch UIKit animations off.
+                // onAppear covers the app launch; onChange covers flipping the switch.
+                .onAppear {
+                    UIView.setAnimationsEnabled(!reduceMotion)
+                }
+                .onChange(of: reduceMotion) { _, isOn in
+                    UIView.setAnimationsEnabled(!isOn)
+                }
                 .task {
                     await model.registerOpen()
                 }

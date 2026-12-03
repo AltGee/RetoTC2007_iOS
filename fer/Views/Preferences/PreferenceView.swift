@@ -16,7 +16,8 @@ struct PreferenceView: View {
     @State private var anunciosAspirantes = false
     @State private var anunciosGenerales = true
     
-    @State private var reducirMovimiento = false
+    // Saved "reduce motion" switch; ferApp reads the same key and turns off animations app-wide.
+    @AppStorage("reduceMotion") private var reducirMovimiento = false
     
     // Saved theme; ferApp reads the same key and applies it to the whole app.
     @AppStorage("appearance") private var appearance = AppAppearance.system
