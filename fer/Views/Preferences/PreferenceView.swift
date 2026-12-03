@@ -18,7 +18,8 @@ struct PreferenceView: View {
     
     @State private var reducirMovimiento = false
     
-    @State private var selectedTheme = "Sistema"
+    // Saved theme; ferApp reads the same key and applies it to the whole app.
+    @AppStorage("appearance") private var appearance = AppAppearance.system
     @State private var selectedFontsize = "Normal"
     
     var body: some View {
@@ -27,8 +28,8 @@ struct PreferenceView: View {
         // Needed so the bell can open NotificationsView.
         NavigationStack {
         ZStack {
-            Color.white.ignoresSafeArea()
-            //bg.ignoresSafeArea()
+            // Theme background: adapts to light and dark mode.
+            Color.ferBackground.ignoresSafeArea()
             
             VStack (spacing: 20) {
                     
@@ -51,7 +52,12 @@ struct PreferenceView: View {
                         SettingField(title: "Avisos generales", description: "Eventos y noticias de la fundación", isOn: $anunciosGenerales)
                         
                         SettingHeadline(title: "Apariencia", description: "Elige cómo se ve la aplicación")
-                        SettingDropdown(title: "", options: ["Sistema", "Claro", "Oscuro"], selected: $selectedTheme)
+                        Picker("Apariencia", selection: $appearance) {
+                            ForEach(AppAppearance.allCases) { option in
+                                Text(option.displayName).tag(option)
+                            }
+                        }
+                        .pickerStyle(.segmented)
                         
                         SettingHeadline(title: "Accesibilidad", description: "Ajusta la app para leerla con más comodidad")
                         SettingDropdown(title: "Tamaño de texto", options: ["Normal", "Grande", "Muy Grande"], selected: $selectedFontsize)
@@ -91,14 +97,14 @@ struct SettingHeadline : View {
             VStack (alignment: .leading, spacing: 8){
                 Capsule()
                     .frame(width: 30, height: 3)
-                    .foregroundStyle(Color.ferNavy)
+                    .foregroundStyle(Color.ferPrimary)
                 Text(title.uppercased())
                     .font(.headline)
                     .bold()
-                    .foregroundStyle(Color.ferNavy)
+                    .foregroundStyle(Color.ferPrimary)
                 Text(description)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.ferOnSurfaceVariant)
             }
             Spacer()
         }
@@ -118,16 +124,18 @@ struct SettingField : View{
                 Text(title)
                     .font(.headline)
                     .bold()
+                    .foregroundStyle(Color.ferOnSurface)
                 Text(description)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.ferOnSurfaceVariant)
             }
             Spacer()
             Toggle("", isOn: $isOn)
                 .labelsHidden()
-                .tint(Color.ferNavy)
+                .tint(Color.ferPrimary)
         }
         Divider()
+            .overlay(Color.ferOutlineVariant)
     }
 }
 
@@ -176,9 +184,9 @@ struct BottomButtonTemp : View {
         VStack(spacing: 5) {
             Image(systemName: selected ? "\(icon).fill" : icon )
                 .font(.title)
-                .foregroundStyle( selected ? Color.ferNavy : .primary )
+                .foregroundStyle( selected ? Color.ferPrimary : Color.ferOnSurfaceVariant )
             Text(name)
-                .foregroundStyle( selected ? Color.ferNavy : .primary)
+                .foregroundStyle( selected ? Color.ferPrimary : Color.ferOnSurfaceVariant)
         }
     }
     
@@ -193,6 +201,7 @@ struct TopBar : View {
                 Text("Preferencias")
                     .font(.largeTitle)
                     .fontWeight(.bold)
+                    .foregroundStyle(Color.ferOnSurface)
                 Spacer()
                 NotificationBell()
             }
@@ -203,7 +212,8 @@ struct TopBar : View {
 struct InfoTable : View {
     
     var body : some View {
-        let bg = Color(red: 245/255, green: 245/255, blue: 245/255)
+        // Card color of the theme (white in light mode, dark blue in dark mode).
+        let bg = Color.ferSurface
         ZStack {
             bg.clipShape(RoundedRectangle(cornerRadius: 8))
             VStack (spacing: 20)
@@ -211,6 +221,7 @@ struct InfoTable : View {
                 Text("Fundación Esposos Rodríguez")
                     .font(.title3)
                     .fontWeight(.semibold)
+                    .foregroundStyle(Color.ferOnSurface)
                 InfoTableRow(icon: "globe", title: "Sitio web", secondary: "fer.org.mx")
                 InfoTableRow(icon: "phone", title: "Llamar", secondary: "(662) 212 - 1453")
                 InfoTableRow(icon: "globe", title: "Facebook", secondary: "fer.org.mx")
@@ -228,23 +239,26 @@ struct InfoTableRow : View {
     
     var body : some View {
         Divider()
+            .overlay(Color.ferOutlineVariant)
         HStack {
             Image(systemName: icon)
                 .font(.system(size: 20))
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.ferSurface)
                 .frame(width: 45, height: 45)
-                .background(Color.ferNavy)
+                .background(Color.ferPrimary)
                 .clipShape(Circle())
             VStack (alignment: .leading) {
                 Text(title)
                     .font(.headline)
+                    .foregroundStyle(Color.ferOnSurface)
                 Text(secondary)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.ferOnSurfaceVariant)
                     .font(.subheadline)
             }
             Spacer()
             Image(systemName: "link")
                 .font(.system(size: 20))
+                .foregroundStyle(Color.ferOnSurfaceVariant)
             
         }
     }

@@ -15,17 +15,21 @@ struct InterestsView: View {
     var onContinue: () -> Void = {}
     
     @State private var selected_items : Set<String> = []
+
+    // "Continuar" works only after choosing at least one option.
+    private var canContinue: Bool { !selected_items.isEmpty }
+
     var body: some View {
         
         VStack (alignment:.leading, spacing:16 ){
             StepIndicator(total : 3,current : 1).padding(.bottom, 40)
             Text("¿Que te interesa?")
                 .font(.largeTitle.bold())
-                .foregroundStyle(Color(red: 0.059, green: 0.102, blue: 0.200))
+                .foregroundStyle(Color.ferOnSurface)
             Text("Elige al menos una opción. Recibirás avisos solo de lo que elijas y puedes cambiarlo después en Preferencias.")
                 .font(.body)
                 .padding(.bottom, 16)
-                .foregroundStyle(Color(red: 0.353, green: 0.380, blue: 0.439))
+                .foregroundStyle(Color.ferOnSurfaceVariant)
             InterestCard(interest: advertisements,
                            icon: "megaphone.fill",
                            selected: selected_items.contains(advertisements.title))
@@ -44,23 +48,30 @@ struct InterestsView: View {
             Spacer()
             HStack(){
                 Spacer()
-                Button("Continuar") {
+                // Enabled: filled with the primary color.
+                // Disabled (nothing chosen yet): gray, so it doesn't look tappable.
+                Button {
                     onContinue()
+                } label: {
+                    Text("Continuar")
+                        .font(.headline)
+                        .foregroundStyle(canContinue ? Color.ferSurface : Color.ferOnSurfaceVariant)
+                        .padding(.horizontal, 28)
+                        .padding(.vertical, 14)
+                        .background(canContinue ? Color.ferPrimary : Color.ferOutlineVariant)
+                        .clipShape(Capsule())
                 }
-                .disabled(selected_items.isEmpty)
-                .font(.headline)
-                .padding(.horizontal, 28)
-                .padding(.vertical, 14)
-                    .tint(.white)
-                    .background(Color(red: 0.129, green: 0.243, blue: 0.549))
-                    .clipShape(Capsule())
+                .buttonStyle(.plain) // the colors above are the only ones (no system tint or dimming)
+                .disabled(!canContinue)
                 Spacer()
             }
             Spacer()
             
         }
         .padding()
-        .backgroundStyle(Color(red:0.961, green: 0.969, blue: 0.988))
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Theme background (the old .backgroundStyle didn't paint anything).
+        .background(Color.ferBackground.ignoresSafeArea())
         
         
     }
@@ -82,7 +93,7 @@ struct StepIndicator: View {
         HStack(spacing:6){
             ForEach(0..<total, id: \.self){ i in
                 Capsule()
-                    .fill(i <= current ? Color.blue : Color.gray.opacity(0.3))
+                    .fill(i <= current ? Color.ferPrimary : Color.ferOutlineVariant)
                     .frame(width: i == current ? 28:8, height: 8)
             }
         }
@@ -103,28 +114,28 @@ struct InterestCard: View {
         HStack(spacing: 16) {
             Image(systemName: icon)
                 .font(.title2)
-                .foregroundColor(selected ? .white : Color(red: 0.129, green: 0.243, blue: 0.549))
+                .foregroundStyle(selected ? Color.ferSurface : Color.ferPrimary)
                 .frame(width: 56, height: 56)
-                .background(Circle().fill(selected ? Color(red: 0.129, green: 0.243, blue: 0.549) : Color(red: 0.933, green: 0.945, blue: 0.980)))
+                .background(Circle().fill(selected ? Color.ferPrimary : Color.ferPrimaryContainer))
             VStack(alignment: .leading, spacing: 4) {
                 Text(interest.title)
                     .font(.headline)
-                    .foregroundStyle(Color(red: 0.059, green: 0.102, blue: 0.200))
+                    .foregroundStyle(Color.ferOnSurface)
                 Text(interest.description)
                     .font(.subheadline)
-                    .foregroundStyle(Color(red: 0.353, green: 0.380, blue: 0.439))
+                    .foregroundStyle(Color.ferOnSurfaceVariant)
             }
             Spacer()
             Image(systemName: selected ? "checkmark.circle.fill" : "circle")
                             .font(.title)
-                            .foregroundStyle(selected ? Color(red: 0.129, green: 0.243, blue: 0.549) : Color(red: 0.545, green: 0.580, blue: 0.647))
+                            .foregroundStyle(selected ? Color.ferPrimary : Color.ferOnSurfaceVariant)
         }
         .padding()
-        .background(selected ? Color(red: 0.875, green: 0.898, blue: 0.961) : Color.white)
+        .background(selected ? Color.ferPrimaryContainer : Color.ferSurface)
                 .clipShape(RoundedRectangle(cornerRadius: 24))
                 .overlay(
                     RoundedRectangle(cornerRadius: 24)
-                        .stroke(selected ? Color(red: 0.129, green: 0.243, blue: 0.549) : Color(red: 0.890, green: 0.902, blue: 0.933), lineWidth: 2)
+                        .stroke(selected ? Color.ferPrimary : Color.ferOutlineVariant, lineWidth: 2)
                 )
     }
 }

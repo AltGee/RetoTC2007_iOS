@@ -7,26 +7,29 @@ struct AnnouncementsView: View {
     var body: some View {
         @Bindable var feed = model.announcements
         NavigationStack {
-            VStack(spacing: 0) {
+            VStack(spacing: 16) {
+                // Same header as Inicio: title + bell.
                 HStack {
                     Text("Anuncios")
                         .font(.largeTitle)
                         .fontWeight(.bold)
+                        .foregroundStyle(Color.ferOnSurface)
 
                     Spacer()
 
                     NotificationBell()
                 }
-                .padding()
+                .padding(.top, 8)
+                .padding(.horizontal, 20)
 
                 Picker("Opciones", selection: $feed.type) {
                     Text("Becarios").tag(PostType.scholarship)
                     Text("Aspirantes").tag(PostType.applicants)
                 }
                 .pickerStyle(.segmented)
-                .padding(.horizontal)
+                .padding(.horizontal, 20)
 
-                ScrollView {
+                ScrollView(showsIndicators: false) {
                     VStack(spacing: 20) {
                         // Loading / error (with "Reintentar") / empty message.
                         FeedStatus(state: feed.state, isEmpty: feed.posts.isEmpty) {
@@ -41,9 +44,11 @@ struct AnnouncementsView: View {
                             .buttonStyle(.plain)
                         }
                     }
-                    .padding()
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 24)
                 }
             }
+            .background(Color.ferBackground)
             .toolbar(.hidden, for: .navigationBar)
             .task(id: feed.type) {
                 await feed.load()
