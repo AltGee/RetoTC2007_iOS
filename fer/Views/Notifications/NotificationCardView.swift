@@ -15,20 +15,32 @@ struct NotificationCardView: View {
     private var isUnread: Bool {
         !item.isRead
     }
-    
+
+    // Notifications without a post (they open the sheet) get a filled navy circle,
+    // the same as the one in NotificationDetailSheet.
+    private var isStandalone: Bool {
+        item.publicationId == nil
+    }
+
+    private var circleColor: Color {
+        if isStandalone { return Color.ferPrimary }
+        // Read cards are ferSurface, so their circle uses ferBackground to stay visible.
+        return isUnread ? Color.ferPrimaryContainer : Color.ferBackground
+    }
+
     var body: some View {
         Button(action: onTap) {
             HStack(alignment: .top, spacing: 12){
                 ZStack{
                     // Round icon background (same shape as the one in the detail sheet).
-                    // Read cards are ferSurface, so their circle uses ferBackground to stay visible.
                     Circle()
-                        .fill(isUnread ? Color.ferPrimaryContainer : Color.ferBackground)
+                        .fill(circleColor)
                         .frame(width: 44, height: 44)
-                    
+
+                    // On the navy circle the icon goes light (dark in dark mode), like the sheet.
                     Image(systemName: item.icon)
                         .font(.system(size:16, weight: .semibold))
-                        .foregroundColor(Color.ferPrimary)
+                        .foregroundColor(isStandalone ? Color.ferSurface : Color.ferPrimary)
                 }
                 
                 VStack (alignment: .leading, spacing: 4) {

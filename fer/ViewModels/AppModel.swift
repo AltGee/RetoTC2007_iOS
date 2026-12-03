@@ -35,6 +35,14 @@ final class AppModel {
         try? await repository.registerAppOpen()
     }
 
+    // Finds a post by id (used by notifications linked to a post).
+    // First it looks in the lists already loaded, so it doesn't read Firestore again.
+    func post(id: String) async -> Post? {
+        let loaded = home.posts + announcements.posts
+        if let post = loaded.first(where: { $0.id == id }) { return post }
+        return try? await repository.getPost(id: id)
+    }
+
     // Adds 1 to the views of a post when its detail is opened.
     func registerView(postID: String) async {
         try? await repository.registerView(postId: postID)

@@ -15,7 +15,8 @@ extension NotificationItem {
             title: notification.title,
             message: notification.message,
             creationDate: notification.date,
-            icon: NotificationItem.icon(for: notification.type)
+            icon: NotificationItem.icon(for: notification.type),
+            publicationId: notification.publicationId
         )
     }
 

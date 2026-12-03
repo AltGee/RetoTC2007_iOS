@@ -13,6 +13,9 @@ struct PreviewRepository: FerRepository {
     // No posts: the previews show the "No hay resultados." state.
     func getPosts(type: PostType?) async throws -> [Post] { [] }
 
+    // No posts, so no post can be found by id either.
+    func getPost(id: String) async throws -> Post? { nil }
+
     // The sample notifications (SampleNotifications.swift), converted to the Firestore model.
     func getNotifications(types: [PostType]) async throws -> [FerNotification] {
         NotificationItem.samples.map {

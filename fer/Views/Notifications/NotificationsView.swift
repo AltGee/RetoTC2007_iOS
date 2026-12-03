@@ -11,7 +11,9 @@ import SwiftUI
 struct NotificationsView: View {
     @Environment(AppModel.self) private var model
     @State private var selectedItem: NotificationItem?
-    
+    // Id of the post to open (notifications linked to a post). nil = none open.
+    @State private var openPostID: String?
+
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 22) {
@@ -32,7 +34,14 @@ struct NotificationsView: View {
                         ForEach(section.items) { item in
                             NotificationCardView(item: item) {
                                 // markRead returns the updated copy (isRead == true) for the sheet.
-                                selectedItem = model.notifications.markRead(item.id) ?? item
+                                let readItem = model.notifications.markRead(item.id) ?? item
+                                if let postID = item.publicationId {
+                                    // Linked to a post: open that post.
+                                    openPostID = postID
+                                } else {
+                                    // No post: show the message in the sheet.
+                                    selectedItem = readItem
+                                }
                             }
                         }
                     }
@@ -47,6 +56,10 @@ struct NotificationsView: View {
         .background(Color.ferBackground)
         .sheet(item: $selectedItem) { item in
             NotificationDetailSheet(item: item)
+        }
+        // Pushes the post inside the same NavigationStack (the bell's), with the normal back gesture.
+        .navigationDestination(item: $openPostID) { postID in
+            LinkedPostView(postID: postID)
         }
     }
     

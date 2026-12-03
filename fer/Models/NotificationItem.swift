@@ -16,4 +16,7 @@ struct NotificationItem: Identifiable, Hashable {
     let creationDate: Date
     var icon: String = "bell"
     var isRead: Bool = false
+    // Firestore id of the post this notification talks about. nil = it has none,
+    // so tapping it opens the detail sheet instead of the post.
+    var publicationId: String? = nil
 }
