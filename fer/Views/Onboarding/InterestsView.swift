@@ -16,6 +16,12 @@ struct InterestsView: View {
     
     @State private var selected_items : Set<String> = []
 
+    // Saved choices. PreferenceView ("Temas de interés") uses the same keys,
+    // so what is picked here is what the user sees there.
+    @AppStorage("interestGeneral") private var interestGeneral = true
+    @AppStorage("interestScholarship") private var interestScholarship = true
+    @AppStorage("interestApplicants") private var interestApplicants = true
+
     // "Continuar" works only after choosing at least one option.
     private var canContinue: Bool { !selected_items.isEmpty }
 
@@ -24,10 +30,10 @@ struct InterestsView: View {
         VStack (alignment:.leading, spacing:16 ){
             StepIndicator(total : 3,current : 1).padding(.bottom, 40)
             Text("¿Que te interesa?")
-                .font(.largeTitle.bold())
+                .font(.openSans(.largeTitle, weight: .bold))
                 .foregroundStyle(Color.ferOnSurface)
             Text("Elige al menos una opción. Recibirás avisos solo de lo que elijas y puedes cambiarlo después en Preferencias.")
-                .font(.body)
+                .font(.openSans(.body))
                 .padding(.bottom, 16)
                 .foregroundStyle(Color.ferOnSurfaceVariant)
             InterestCard(interest: advertisements,
@@ -51,10 +57,11 @@ struct InterestsView: View {
                 // Enabled: filled with the primary color.
                 // Disabled (nothing chosen yet): gray, so it doesn't look tappable.
                 Button {
+                    saveInterests()
                     onContinue()
                 } label: {
                     Text("Continuar")
-                        .font(.headline)
+                        .font(.openSans(.headline))
                         .foregroundStyle(canContinue ? Color.ferSurface : Color.ferOnSurfaceVariant)
                         .padding(.horizontal, 28)
                         .padding(.vertical, 14)
@@ -78,6 +85,13 @@ struct InterestsView: View {
         
     }
     
+    // Copies the chosen cards to the saved keys (chosen = on, not chosen = off).
+    func saveInterests() {
+        interestGeneral = selected_items.contains(advertisements.title)
+        interestScholarship = selected_items.contains(interns.title)
+        interestApplicants = selected_items.contains(applicants.title)
+    }
+
     func change(_ interest: Interest) {
         if selected_items.contains(interest.title) {
             selected_items.remove(interest.title)
@@ -121,10 +135,10 @@ struct InterestCard: View {
                 .background(Circle().fill(selected ? Color.ferPrimary : Color.ferPrimaryContainer))
             VStack(alignment: .leading, spacing: 4) {
                 Text(interest.title)
-                    .font(.headline)
+                    .font(.openSans(.headline))
                     .foregroundStyle(Color.ferOnSurface)
                 Text(interest.description)
-                    .font(.subheadline)
+                    .font(.openSans(.subheadline))
                     .foregroundStyle(Color.ferOnSurfaceVariant)
             }
             Spacer()

@@ -14,8 +14,13 @@ struct ContentView: View {
             WelcomeView {
                 paso = 1
             }
-        } else {
+        } else if paso == 1 {
             InterestsView {
+                paso = 2
+            }
+        } else {
+            // Step 3: notifications. Its two buttons end the onboarding.
+            NotificationsPermissionView {
                 onboardingCompleted = true
             }
         }

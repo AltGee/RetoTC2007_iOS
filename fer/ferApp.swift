@@ -25,12 +25,16 @@ struct ferApp: App {
     init() {
         FirebaseApp.configure()
         _model = State(initialValue: AppModel(repository: AppRepository()))
+        // Segmented Pickers are UIKit: they get OpenSans here (see Font.swift).
+        OpenSansName.applyToUIKitControls()
     }
-    
+
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environment(model)
+                // OpenSans (the Fundación's font) for every text that doesn't set its own font.
+                .font(.openSans(.body))
                 // Applies the chosen theme to the whole app (nil = follow the iPhone).
                 .preferredColorScheme(appearance.colorScheme)
                 // Applies the chosen text size to every text style and .scaledFont in the app.

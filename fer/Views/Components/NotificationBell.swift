@@ -23,8 +23,7 @@ struct NotificationBell: View {
                     // big bold title as the tabs (Inicio, Anuncios, Preferencias).
                     ToolbarItem(placement: .principal) {
                         Text("Notificaciones")
-                            .font(.largeTitle)
-                            .fontWeight(.bold)
+                            .font(.openSans(.largeTitle, weight: .bold))
                             .foregroundStyle(Color.ferOnSurface)
                     }
                 }

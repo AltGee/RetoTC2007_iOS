@@ -21,7 +21,9 @@ struct ScaledFont: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        content.font(.system(size: size, weight: weight))
+        // OpenSans (the Fundación's font). fixedSize: @ScaledMetric already grew the size,
+        // so the font must not grow it a second time.
+        content.font(.custom(OpenSansName.forWeight(weight), fixedSize: size))
     }
 }
 

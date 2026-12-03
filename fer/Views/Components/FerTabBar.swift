@@ -48,8 +48,8 @@ private struct FerTabItem: View {
                 .frame(width: 68, height: 36)
 
                 Text(tab.titulo)
-                    // System font like the rest of the app; .caption is 12 points and grows with text size.
-                    .font(.caption.weight(seleccionado ? .bold : .regular))
+                    // OpenSans like the rest of the app; .caption is 12 points and grows with text size.
+                    .font(.openSans(.caption, weight: seleccionado ? .bold : .regular))
                     .foregroundStyle(seleccionado ? Color.ferPrimary : Color.ferOnSurfaceVariant)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)

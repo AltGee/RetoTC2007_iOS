@@ -16,8 +16,7 @@ struct ScreenHeader: View {
     var body: some View {
         HStack {
             Text(title)
-                .font(.largeTitle)
-                .fontWeight(.bold)
+                .font(.openSans(.largeTitle, weight: .bold))
                 .foregroundStyle(Color.ferOnSurface)
 
             Spacer()

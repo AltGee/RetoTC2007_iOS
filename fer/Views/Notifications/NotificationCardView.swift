@@ -55,7 +55,7 @@ struct NotificationCardView: View {
                         // Always in Spanish ("2 dic 2026"), no matter the phone's language.
                         // It is turned into a String first: Text(date, format:) ignores .locale and uses the phone's language.
                         Text(item.creationDate.formatted(.dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "es_MX"))))
-                            .font(.caption)
+                            .font(.openSans(.caption))
                             .foregroundColor(Color.ferOnSurfaceVariant)
                         
                         if isUnread {

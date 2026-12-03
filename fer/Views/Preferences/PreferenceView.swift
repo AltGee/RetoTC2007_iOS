@@ -10,11 +10,13 @@ struct PreferenceView: View {
     let showDummyBottomBar : Bool
 
     
-    @State private var notificationsEnabled = true
+    // Saved switch; the last onboarding step sets it ("Activar notificaciones" / "Ahora no").
+    @AppStorage("notificationsEnabled") private var notificationsEnabled = false
     
-    @State private var anunciosBecarios = true
-    @State private var anunciosAspirantes = false
-    @State private var anunciosGenerales = true
+    // Saved "Temas de interés"; the onboarding (InterestsView) fills the same keys.
+    @AppStorage("interestScholarship") private var anunciosBecarios = true
+    @AppStorage("interestApplicants") private var anunciosAspirantes = true
+    @AppStorage("interestGeneral") private var anunciosGenerales = true
     
     // Saved "reduce motion" switch; ferApp reads the same key and turns off animations app-wide.
     @AppStorage("reduceMotion") private var reducirMovimiento = false
@@ -113,7 +115,7 @@ struct SettingHeadline : View {
                 // Same section label as Inicio and Notificaciones.
                 SectionLabel(text: title)
                 Text(description)
-                    .font(.caption)
+                    .font(.openSans(.caption))
                     .foregroundStyle(Color.ferOnSurfaceVariant)
             }
             Spacer()
@@ -132,11 +134,10 @@ struct SettingField : View{
         HStack (spacing: 20) {
             VStack (alignment: .leading, spacing: 8) {
                 Text(title)
-                    .font(.headline)
-                    .bold()
+                    .font(.openSans(.headline, weight: .bold))
                     .foregroundStyle(Color.ferOnSurface)
                 Text(description)
-                    .font(.caption)
+                    .font(.openSans(.caption))
                     .foregroundStyle(Color.ferOnSurfaceVariant)
             }
             Spacer()
@@ -195,8 +196,7 @@ struct InfoTable : View {
             VStack (spacing: 20)
             {
                 Text("Fundación Esposos Rodríguez")
-                    .font(.title3)
-                    .fontWeight(.semibold)
+                    .font(.openSans(.title3, weight: .semibold))
                     .foregroundStyle(Color.ferOnSurface)
                 // Each row opens its link: the web ones in Safari (or the Facebook/Instagram app
                 // if installed) and "tel:" in the Phone app. The URLs come from fer.org.mx.
@@ -234,11 +234,11 @@ struct InfoTableRow : View {
                 .clipShape(Circle())
             VStack (alignment: .leading) {
                 Text(title)
-                    .font(.headline)
+                    .font(.openSans(.headline))
                     .foregroundStyle(Color.ferOnSurface)
                 Text(secondary)
                     .foregroundStyle(Color.ferOnSurfaceVariant)
-                    .font(.subheadline)
+                    .font(.openSans(.subheadline))
             }
             Spacer()
             Image(systemName: "link")
