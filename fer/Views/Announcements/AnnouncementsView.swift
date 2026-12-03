@@ -26,6 +26,11 @@ struct AnnouncementsView: View {
                         // Loading / error (with "Reintentar") / empty message.
                         FeedStatus(state: feed.state, isEmpty: feed.posts.isEmpty) {
                             await feed.load(force: true)
+                        } skeleton: {
+                            LazyVGrid(columns: Layout.cardColumns, spacing: 20) {
+                                SkeletonCard()
+                                SkeletonCard()
+                            }
                         }
                         // One column on iPhone, two on big screens (see Layout.cardColumns).
                         LazyVGrid(columns: Layout.cardColumns, spacing: 20) {

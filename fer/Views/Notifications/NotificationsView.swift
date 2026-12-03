@@ -18,6 +18,12 @@ struct NotificationsView: View {
                 // Loading / error (with "Reintentar") / empty message.
                 FeedStatus(state: model.notifications.state, isEmpty: model.notifications.items.isEmpty) {
                     await model.notifications.load()
+                } skeleton: {
+                    VStack(spacing: 10) {
+                        ForEach(0..<5, id: \.self) { _ in
+                            SkeletonNotificationCard()
+                        }
+                    }
                 }
                 ForEach(model.notifications.sections, id: \.title) { section in
                     VStack(alignment: .leading, spacing: 10) {

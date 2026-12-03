@@ -21,6 +21,15 @@ struct HomeView: View {
                     // Loading / error (with "Reintentar") / empty message.
                     FeedStatus(state: model.home.state, isEmpty: model.home.posts.isEmpty) {
                         await model.home.load(force: true)
+                    } skeleton: {
+                        // Same layout as the loaded screen: featured card, then the list.
+                        VStack(alignment: .leading, spacing: 20) {
+                            SectionLabel(text: "Lo más reciente")
+                            SkeletonFeaturedCard()
+                            SectionLabel(text: "Publicaciones recientes")
+                                .padding(.top, 12)
+                            SkeletonCard()
+                        }
                     }
 
                     // The first one is the most recent: it gets featured.
