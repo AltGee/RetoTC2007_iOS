@@ -6,49 +6,10 @@ import SwiftUI
 
 struct HomeView: View {
 
-    // Shared notifications, used by the bell in the header.
+    @State private var posts: [Post] = []
+    private let repository = AppRepository()
+
     @Binding var notifications: [NotificationItem]
-
-    // Sample data
-    let announcements = [
-        Announcement(
-            id: 10,
-            title: "Taller de desarrollo profesional",
-            category: "Generales",
-            date: "Hace 3 días",
-            description: "Participa en los talleres y actividades que preparamos para nuestra comunidad. Aprenderás a armar tu currículum y a prepararte para entrevistas de trabajo.",
-            image: "convocatoria"
-        ),
-        Announcement(
-            id: 11,
-            title: "Renovación de becas 2026",
-            category: "Becarios",
-            date: "Hace 5 días",
-            description: "Ya se encuentran disponibles las renovaciones.",
-            image: "convocatoria"
-        ),
-        Announcement(
-            id: 12,
-            title: "Actividades de octubre",
-            category: "Generales",
-            date: "Hace 7 días",
-            description: "Consulta las próximas actividades, eventos y novedades de la fundación. Habrá pláticas, convivencias y jornadas de voluntariado.",
-            image: "convocatoria"
-        ),
-        Announcement(
-            id: 13,
-            title: "Cambio de horario en oficinas",
-            category: "Generales",
-            date: "Hace 2 semanas",
-            description: "A partir del lunes, las oficinas de la fundación atenderán de 9:00 a 15:00 horas. Gracias por tu comprensión.",
-            image: "convocatoria"
-        )
-    ]
-
-    // Only general announcements are published on Home.
-    var generalAnnouncements: [Announcement] {
-        announcements.filter { $0.category == "Generales" }
-    }
 
     var body: some View {
 
@@ -61,7 +22,7 @@ struct HomeView: View {
                     header
 
                     // The first one is the most recent: it gets featured.
-                    if let featured = generalAnnouncements.first {
+                    if let featured = posts.first {
 
                         SectionLabel(text: "Lo más reciente")
 
@@ -74,12 +35,12 @@ struct HomeView: View {
                     }
 
                     // The rest go in the list below.
-                    if generalAnnouncements.count > 1 {
+                    if posts.count > 1 {
 
                         SectionLabel(text: "Publicaciones recientes")
                             .padding(.top, 12)
 
-                        ForEach(generalAnnouncements.dropFirst()) { announcement in
+                        ForEach(posts.dropFirst()) { announcement in
                             NavigationLink {
                                 AnnouncementDetailView(announcement: announcement)
                             } label: {
@@ -94,6 +55,13 @@ struct HomeView: View {
             }
             .background(Color.ferBackground)
             .toolbar(.hidden, for: .navigationBar)
+            .task {
+                do {
+                    posts = try await repository.getPosts(type: .general)
+                } catch {
+                    print("Error loading posts: \(error)")
+                }
+            }
         }
     }
 
@@ -135,7 +103,7 @@ struct SectionLabel: View {
 
 struct FeaturedCard: View {
 
-    let announcement: Announcement
+    let announcement: Post
 
     var body: some View {
 
@@ -144,9 +112,13 @@ struct FeaturedCard: View {
             .frame(maxWidth: .infinity)
             .frame(height: 300)
             .overlay(
-                Image(announcement.image)
-                    .resizable()
-                    .scaledToFill()
+                AsyncImage(url: URL(string: announcement.linkImg ?? "")) { image in
+                    image
+                        .resizable()
+                        .scaledToFill()
+                } placeholder: {
+                    Color.ferPrimary.opacity(0.2)
+                }
             )
        
             .overlay(
@@ -160,7 +132,7 @@ struct FeaturedCard: View {
 
                 VStack(alignment: .leading, spacing: 6) {
 
-                    Text(announcement.date)
+                    Text(announcement.relativeDate)
                         .font(.system(size: 13))
                         .foregroundStyle(.white.opacity(0.8))
 
@@ -184,7 +156,7 @@ struct FeaturedCard: View {
 
 struct HomeCard: View {
 
-    let announcement: Announcement
+    let announcement: Post
 
     var body: some View {
 
@@ -199,7 +171,7 @@ struct HomeCard: View {
 
                 Spacer()
 
-                Text(announcement.date)
+                Text(announcement.relativeDate)
                     .font(.system(size: 13))
                     .foregroundStyle(Color.ferOnSurfaceVariant)
             }
@@ -210,16 +182,22 @@ struct HomeCard: View {
                 .lineLimit(3)
                 .multilineTextAlignment(.leading)
 
-            Color.clear
-                .frame(maxWidth: .infinity)
-                .frame(height: 180)
-                .overlay(
-                    Image(announcement.image)
-                        .resizable()
-                        .scaledToFill()
-                )
-                .clipShape(RoundedRectangle(cornerRadius: 14))
-                .padding(.top, 4)
+            if let link = announcement.linkImg {
+                Color.clear
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 180)
+                    .overlay(
+                        AsyncImage(url: URL(string: link)) { image in
+                            image
+                                .resizable()
+                                .scaledToFill()
+                        } placeholder: {
+                            Color.ferPrimary.opacity(0.2)
+                        }
+                    )
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .padding(.top, 4)
+            }
         }
         .padding(16)
         .background(Color.ferSurface)

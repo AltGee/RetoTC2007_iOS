@@ -9,7 +9,8 @@ import SwiftUI
 
 struct AnnouncementDetailView: View {
 
-    let announcement: Announcement
+    let announcement: Post
+    private let repository = AppRepository()
 
     @Environment(\.dismiss) private var dismiss
 
@@ -23,11 +24,15 @@ struct AnnouncementDetailView: View {
             VStack(alignment: .leading, spacing: 0) {
 
                 GeometryReader { geometry in
-                    Image(announcement.image)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: geometry.size.width, height: 300)
-                        .clipped()
+                    AsyncImage(url: URL(string: announcement.linkImg ?? "")) { image in
+                        image
+                            .resizable()
+                            .scaledToFill()
+                    } placeholder: {
+                        accentColor.opacity(0.3)
+                    }
+                    .frame(width: geometry.size.width, height: 300)
+                    .clipped()
                 }
                 .frame(height: 300)
                 
@@ -39,7 +44,7 @@ struct AnnouncementDetailView: View {
                             .fill(accentColor)
                             .frame(width: 26, height: 2)
 
-                        Text(announcement.category.uppercased())
+                        Text(announcement.type.displayName.uppercased())
                             .font(.system(size: 14, weight: .bold))
                             .tracking(2)
                             .foregroundStyle(accentColor)
@@ -49,7 +54,7 @@ struct AnnouncementDetailView: View {
                         .font(.system(size: 24, weight: .bold))
                         .foregroundStyle(Color.ferOnSurface)
 
-                    Text(announcement.date)
+                    Text(announcement.relativeDate)
                         .font(.system(size: 14))
                         .foregroundStyle(Color.ferOnSurfaceVariant)
 
@@ -98,18 +103,23 @@ struct AnnouncementDetailView: View {
             .padding(.top, 8)
         }
         .toolbar(.hidden, for: .navigationBar)
+        .task {
+            try? await repository.registerView(postId: announcement.id)
+        }
     }
 }
 
 #Preview {
     AnnouncementDetailView(
-        announcement: Announcement(
-            id: 1,
+        announcement: Post(
+            id: "demo",
             title: "Resultados de convocatoria",
-            category: "Becarios",
-            date: "Hace 4 días",
-            description: "Consulta los resultados y las fechas importantes del proceso de selección. Los becarios seleccionados deberán confirmar su lugar en cinco días hábiles. Para ello, se les enviará un correo electrónico con un enlace de confirmación. Consulta los resultados y las fechas importantes del proceso de selección. Los becarios seleccionados deberán confirmar su lugar en cinco días hábiles.Consulta los resultados y las fechas importantes del proceso de selección. Los becarios seleccionados deberán confirmar su lugar en cinco días hábiles.Consulta los resultados y las fechas importantes del proceso de selección. Los becarios seleccionados deberán confirmar su lugar en cinco días hábiles.",
-            image: "convocatoria"
+            description: "Consulta los resultados y las fechas importantes del proceso de selección...",
+            linkImg: nil,
+            type: .scholarship,
+            publishedAt: Date().addingTimeInterval(-4 * 24 * 60 * 60),
+            expiresAt: nil,
+            attachments: []
         )
     )
 }

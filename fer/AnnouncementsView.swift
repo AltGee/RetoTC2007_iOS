@@ -3,47 +3,10 @@ import SwiftUI
 
 struct AnnouncementsView: View {
     @State private var selection = 0
+    @State private var posts: [Post] = []
+    private let repository = AppRepository()
 
-    // Shared notifications, used by the bell in the header.
     @Binding var notifications: [NotificationItem]
-
-    let scholarAnnouncements = [
-        Announcement(
-            id: 1,
-            title: "Renovación de becas 2026",
-            category: "Becarios",
-            date: "Hace una semana",
-            description: "Ya se encuentran disponibles las renovaciones",
-            image: "convocatoria"
-        ),
-        Announcement(
-            id: 2,
-            title: "Sesión informativa",
-            category: "Becarios",
-            date: "Hace una hora",
-            description: "Información sobre la sesión",
-            image: "convocatoria"
-        )
-    ]
-
-    let applicantAnnouncements = [
-        Announcement(
-            id: 3,
-            title: "Convocatoria 2026",
-            category: "Aspirantes",
-            date: "Hace una semana",
-            description: "Ya se encuentra abierta la convocatoria",
-            image: "convocatoria"
-        ),
-        Announcement(
-            id: 4,
-            title: "Resultados de convocatoria",
-            category: "Aspirantes",
-            date: "Hace una hora",
-            description: "Resultados de la convocatoria 2026",
-            image: "convocatoria"
-        )
-    ]
 
     var body: some View {
         NavigationStack {
@@ -68,11 +31,7 @@ struct AnnouncementsView: View {
 
                 ScrollView {
                     VStack(spacing: 20) {
-                        ForEach(
-                            selection == 0
-                            ? scholarAnnouncements
-                            : applicantAnnouncements
-                        ) { anuncio in
+                        ForEach( posts ) { anuncio in
                             NavigationLink {
                                 AnnouncementDetailView(announcement: anuncio)
                             } label: {
@@ -85,6 +44,19 @@ struct AnnouncementsView: View {
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
+            .task (id: selection) {
+                await loadPosts()
+            }
+        }
+    }
+
+    func loadPosts() async {
+        let type: PostType = selection == 0 ? .scholarship : .applicants
+        do {
+            posts = try await repository.getPosts(type: type)
+        } catch {
+            print("Error loading posts: \(error)")
+            posts = []
         }
     }
 }
