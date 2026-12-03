@@ -11,6 +11,7 @@ struct AnnouncementsView: View {
                 // Same header as the other tabs (title + bell).
                 ScreenHeader(title: "Anuncios")
                     .padding(.horizontal, 20)
+                    .readableWidth()
 
                 Picker("Opciones", selection: $feed.type) {
                     Text("Becarios").tag(PostType.scholarship)
@@ -18,6 +19,7 @@ struct AnnouncementsView: View {
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, 20)
+                .readableWidth()
 
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 20) {
@@ -25,17 +27,22 @@ struct AnnouncementsView: View {
                         FeedStatus(state: feed.state, isEmpty: feed.posts.isEmpty) {
                             await feed.load(force: true)
                         }
-                        ForEach(feed.posts) { anuncio in
-                            NavigationLink {
-                                AnnouncementDetailView(announcement: anuncio)
-                            } label: {
-                                AnnouncementCardView(announcement: anuncio)
+                        // One column on iPhone, two on big screens (see Layout.cardColumns).
+                        LazyVGrid(columns: Layout.cardColumns, spacing: 20) {
+                            ForEach(feed.posts) { anuncio in
+                                NavigationLink {
+                                    AnnouncementDetailView(announcement: anuncio)
+                                } label: {
+                                    AnnouncementCardView(announcement: anuncio)
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
                         }
                     }
                     .padding(.horizontal, 20)
                     .padding(.bottom, 24)
+                    // Centered column on big screens (iPad, landscape).
+                    .readableWidth()
                 }
             }
             .background(Color.ferBackground)

@@ -69,6 +69,8 @@ struct InterestsView: View {
             
         }
         .padding()
+        // On big screens the options stay in a centered column instead of edge to edge.
+        .readableWidth()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         // Theme background (the old .backgroundStyle didn't paint anything).
         .background(Color.ferBackground.ignoresSafeArea())

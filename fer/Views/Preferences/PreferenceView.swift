@@ -42,6 +42,7 @@ struct PreferenceView: View {
                 if showDummtTopBar {
                     ScreenHeader(title: "Preferencias")
                         .padding(.horizontal, 20)
+                        .readableWidth()
                 }
                 
                 // Main Content
@@ -82,6 +83,8 @@ struct PreferenceView: View {
                     // 20 points from the edge, same as the header and every other screen.
                     .padding(.horizontal, 20)
                     .padding(.bottom, 24)
+                    // Centered column on big screens (iPad, landscape).
+                    .readableWidth()
                 }
 
 

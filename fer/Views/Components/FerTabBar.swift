@@ -3,6 +3,8 @@ import SwiftUI
 struct FerTabBar: View {
     @Binding var seleccion: AppTab
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    // .compact when there is little height (iPhone in landscape).
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
         VStack(spacing: 0) {
@@ -19,7 +21,8 @@ struct FerTabBar: View {
                     }
                 }
             }
-            .frame(height: 76)
+            // Shorter bar in iPhone landscape so the content has more room.
+            .frame(height: verticalSizeClass == .compact ? 58 : 76)
             .padding(.horizontal, 12)
         }
 

@@ -68,6 +68,8 @@ struct AnnouncementDetailView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)
                 .padding(.top, 6)
+                // The photo stays edge to edge; the text goes in the centered column on big screens.
+                .readableWidth()
             }
         }
         .background(backgroundColor)

@@ -35,6 +35,8 @@ struct NotificationsView: View {
             // 20 points from the edge, same as every other screen.
             .padding(.horizontal, 20)
             .padding(.vertical, 12)
+            // Centered column on big screens (iPad, landscape).
+            .readableWidth()
         }
         .background(Color.ferBackground)
         .sheet(item: $selectedItem) { item in

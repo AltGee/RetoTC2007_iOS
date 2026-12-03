@@ -67,6 +67,8 @@ struct WelcomeView: View {
             }
             .padding(.horizontal, 28)
             .padding(.vertical, 24)
+            // On big screens the text and the "Comenzar" button stay in a centered column.
+            .readableWidth()
         }
     }
 }

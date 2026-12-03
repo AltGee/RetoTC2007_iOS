@@ -42,18 +42,23 @@ struct HomeView: View {
                         SectionLabel(text: "Publicaciones recientes")
                             .padding(.top, 12)
 
-                        ForEach(model.home.recent) { announcement in
-                            NavigationLink {
-                                AnnouncementDetailView(announcement: announcement)
-                            } label: {
-                                AnnouncementCardView(announcement: announcement)
+                        // One column on iPhone, two on big screens (see Layout.cardColumns).
+                        LazyVGrid(columns: Layout.cardColumns, spacing: 20) {
+                            ForEach(model.home.recent) { announcement in
+                                NavigationLink {
+                                    AnnouncementDetailView(announcement: announcement)
+                                } label: {
+                                    AnnouncementCardView(announcement: announcement)
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
                         }
                     }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 24)
+                // Centered column on big screens (iPad, landscape).
+                .readableWidth()
             }
             .background(Color.ferBackground)
             .toolbar(.hidden, for: .navigationBar)
