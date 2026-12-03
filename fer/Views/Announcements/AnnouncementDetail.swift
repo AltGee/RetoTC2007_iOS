@@ -46,21 +46,21 @@ struct AnnouncementDetailView: View {
                             .frame(width: 26, height: 2)
 
                         Text(announcement.type.displayName.uppercased())
-                            .font(.system(size: 14, weight: .bold))
+                            .scaledFont(size: 14, weight: .bold)
                             .tracking(2)
                             .foregroundStyle(accentColor)
                     }
 
                     Text(announcement.title)
-                        .font(.system(size: 24, weight: .bold))
+                        .scaledFont(size: 24, weight: .bold)
                         .foregroundStyle(Color.ferOnSurface)
 
                     Text(announcement.relativeDate)
-                        .font(.system(size: 14))
+                        .scaledFont(size: 14)
                         .foregroundStyle(Color.ferOnSurfaceVariant)
 
                     Text(announcement.description)
-                        .font(.system(size: 19))
+                        .scaledFont(size: 19)
                         .foregroundStyle(Color.ferOnSurface)
                         .lineSpacing(7)
                         .padding(.top, 8)

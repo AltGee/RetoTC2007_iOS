@@ -20,7 +20,9 @@ struct PreferenceView: View {
     
     // Saved theme; ferApp reads the same key and applies it to the whole app.
     @AppStorage("appearance") private var appearance = AppAppearance.system
-    @State private var selectedFontsize = "Normal"
+
+    // Saved text size; ferApp reads the same key and applies it to the whole app.
+    @AppStorage("textSize") private var textSize = AppTextSize.normal
     
     var body: some View {
         
@@ -60,7 +62,12 @@ struct PreferenceView: View {
                         .pickerStyle(.segmented)
                         
                         SettingHeadline(title: "Accesibilidad", description: "Ajusta la app para leerla con más comodidad")
-                        SettingDropdown(title: "Tamaño de texto", options: ["Normal", "Grande", "Muy Grande"], selected: $selectedFontsize)
+                        Picker("Tamaño de texto", selection: $textSize) {
+                            ForEach(AppTextSize.allCases) { option in
+                                Text(option.displayName).tag(option)
+                            }
+                        }
+                        .pickerStyle(.segmented)
                         
                         SettingField(title: "Reducir el movimiento", description: "Quita las animaciones que deslizan o agrandan elementos", isOn: $reducirMovimiento)
                         
@@ -136,23 +143,6 @@ struct SettingField : View{
         }
         Divider()
             .overlay(Color.ferOutlineVariant)
-    }
-}
-
-
-struct SettingDropdown : View {
-    
-    let title : String
-    let options : [String]
-    @Binding var selected: String
-    
-    var body : some View {
-        Picker(title, selection: $selected){
-            ForEach(options, id: \.self) { option in
-                Text(option).tag(option)
-            }
-        }
-        .pickerStyle(.segmented)
     }
 }
 

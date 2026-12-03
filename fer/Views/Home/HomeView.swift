@@ -92,7 +92,7 @@ struct SectionLabel: View {
                 .frame(width: 26, height: 2)
 
             Text(text.uppercased())
-                .font(.system(size: 14, weight: .bold))
+                .scaledFont(size: 14, weight: .bold)
                 .tracking(2)
                 .foregroundStyle(Color.ferPrimary)
         }
@@ -122,7 +122,9 @@ struct FeaturedCard: View {
             .overlay(
                 LinearGradient(
                     colors: [.clear, .black.opacity(0.85)],
-                    startPoint: .center,
+                    // Starts in the upper part so the text stays readable when it grows
+                    // (text size "Grande" / "Muy Grande" makes it take more room).
+                    startPoint: UnitPoint(x: 0.5, y: 0.2),
                     endPoint: .bottom
                 )
             )
@@ -131,16 +133,16 @@ struct FeaturedCard: View {
                 VStack(alignment: .leading, spacing: 6) {
 
                     Text(announcement.relativeDate)
-                        .font(.system(size: 13))
+                        .scaledFont(size: 13)
                         .foregroundStyle(.white.opacity(0.8))
 
                     Text(announcement.title)
-                        .font(.system(size: 22, weight: .bold))
+                        .scaledFont(size: 22, weight: .bold)
                         .foregroundStyle(.white)
                         .multilineTextAlignment(.leading)
 
                     Text(announcement.description)
-                        .font(.system(size: 15))
+                        .scaledFont(size: 15)
                         .foregroundStyle(.white.opacity(0.85))
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)

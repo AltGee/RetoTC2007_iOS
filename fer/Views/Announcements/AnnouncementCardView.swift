@@ -20,19 +20,19 @@ struct AnnouncementCardView: View {
             HStack(alignment: .firstTextBaseline) {
 
                 Text(announcement.title)
-                    .font(.system(size: 18, weight: .semibold))
+                    .scaledFont(size: 18, weight: .semibold)
                     .foregroundStyle(Color.ferOnSurface)
                     .multilineTextAlignment(.leading)
 
                 Spacer()
 
                 Text(announcement.relativeDate)
-                    .font(.system(size: 13))
+                    .scaledFont(size: 13)
                     .foregroundStyle(Color.ferOnSurfaceVariant)
             }
 
             Text(announcement.description)
-                .font(.system(size: 15))
+                .scaledFont(size: 15)
                 .foregroundStyle(Color.ferOnSurfaceVariant)
                 .lineLimit(3)
                 .multilineTextAlignment(.leading)
