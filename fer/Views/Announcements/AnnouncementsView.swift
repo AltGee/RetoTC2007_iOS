@@ -8,19 +8,9 @@ struct AnnouncementsView: View {
         @Bindable var feed = model.announcements
         NavigationStack {
             VStack(spacing: 16) {
-                // Same header as Inicio: title + bell.
-                HStack {
-                    Text("Anuncios")
-                        .font(.largeTitle)
-                        .fontWeight(.bold)
-                        .foregroundStyle(Color.ferOnSurface)
-
-                    Spacer()
-
-                    NotificationBell()
-                }
-                .padding(.top, 8)
-                .padding(.horizontal, 20)
+                // Same header as the other tabs (title + bell).
+                ScreenHeader(title: "Anuncios")
+                    .padding(.horizontal, 20)
 
                 Picker("Opciones", selection: $feed.type) {
                     Text("Becarios").tag(PostType.scholarship)

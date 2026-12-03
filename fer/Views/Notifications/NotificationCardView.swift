@@ -32,7 +32,7 @@ struct NotificationCardView: View {
                 VStack (alignment: .leading, spacing: 4) {
                     HStack(alignment: .center, spacing: 6) {
                         Text(item.title)
-                            .font(.openSansBold(15))
+                            .scaledFont(size: 15, weight: .bold)
                             .foregroundColor(Color.ferOnSurface)
                             .lineLimit(1)
                         
@@ -52,7 +52,7 @@ struct NotificationCardView: View {
                     }
                     
                     Text(item.message)
-                        .font(.openSansRegular(14))
+                        .scaledFont(size: 14)
                         .foregroundColor(Color.ferOnSurfaceVariant)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
@@ -91,18 +91,18 @@ struct NotificationDetailSheet: View {
                 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(item.title)
-                        .font(.openSansBold(18))
+                        .scaledFont(size: 18, weight: .bold)
                         .foregroundColor(Color.ferOnSurface)
                     
                     // Always in Spanish ("2 dic 2026"), no matter the phone's language.
                     // It is turned into a String first: Text(date, format:) ignores .locale and uses the phone's language.
                     Text(item.creationDate.formatted(.dateTime.day().month(.abbreviated).year().locale(Locale(identifier: "es_MX"))))
-                        .font(.openSansRegular(12))
+                        .scaledFont(size: 12)
                         .foregroundColor(Color.ferOnSurfaceVariant)
                 }
             }
             Text(item.detailMessage ?? item.message)
-                .font(.openSansRegular(14))
+                .scaledFont(size: 14)
                 .foregroundColor(Color.ferOnSurface.opacity(0.88))
                 .lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)
@@ -113,7 +113,7 @@ struct NotificationDetailSheet: View {
                 dismiss()
             } label: {
                 Text("Entendido")
-                    .font(.openSansSemiBold(15))
+                    .scaledFont(size: 15, weight: .semibold)
                     .foregroundColor(Color.ferSurface)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)

@@ -16,7 +16,8 @@ struct HomeView: View {
 
                 VStack(alignment: .leading, spacing: 20) {
 
-                    header
+                    // Same header as the other tabs (title + bell).
+                    ScreenHeader(title: "Inicio")
                     // Loading / error (with "Reintentar") / empty message.
                     FeedStatus(state: model.home.state, isEmpty: model.home.posts.isEmpty) {
                         await model.home.load(force: true)
@@ -62,42 +63,9 @@ struct HomeView: View {
             }
         }
     }
-
-    var header: some View {
-
-        HStack {
-
-            Text("Inicio")
-                .font(.largeTitle)
-                .fontWeight(.bold)
-                .foregroundStyle(Color.ferOnSurface)
-
-            Spacer()
-
-            NotificationBell()
-        }
-        .padding(.top, 8)
-    }
 }
 
-struct SectionLabel: View {
-
-    let text: String
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-
-            Rectangle()
-                .fill(Color.ferPrimary)
-                .frame(width: 26, height: 2)
-
-            Text(text.uppercased())
-                .scaledFont(size: 14, weight: .bold)
-                .tracking(2)
-                .foregroundStyle(Color.ferPrimary)
-        }
-    }
-}
+// SectionLabel now lives in Views/Components/SectionLabel.swift (shared by every screen).
 
 struct FeaturedCard: View {
 

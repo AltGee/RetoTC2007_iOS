@@ -38,8 +38,10 @@ struct PreferenceView: View {
                     
                 
                 // Top Bar
+                // Same header as the other tabs (title + bell), with the same 20-point margin.
                 if showDummtTopBar {
-                    TopBar()
+                    ScreenHeader(title: "Preferencias")
+                        .padding(.horizontal, 20)
                 }
                 
                 // Main Content
@@ -77,16 +79,17 @@ struct PreferenceView: View {
                             
                         InfoTable()
                     }
-                    .padding()
+                    // 20 points from the edge, same as the header and every other screen.
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 24)
                 }
-                
-                
+
+
                 if showDummyBottomBar {
                     Spacer()
                     BottomBarTemp()
                 }
             }
-            .padding()
         }
         // Own top bar, so the system bar stays hidden (same as Inicio and Anuncios).
         .toolbar(.hidden, for: .navigationBar)
@@ -103,13 +106,8 @@ struct SettingHeadline : View {
     var body: some View {
         HStack {
             VStack (alignment: .leading, spacing: 8){
-                Capsule()
-                    .frame(width: 30, height: 3)
-                    .foregroundStyle(Color.ferPrimary)
-                Text(title.uppercased())
-                    .font(.headline)
-                    .bold()
-                    .foregroundStyle(Color.ferPrimary)
+                // Same section label as Inicio and Notificaciones.
+                SectionLabel(text: title)
                 Text(description)
                     .font(.caption)
                     .foregroundStyle(Color.ferOnSurfaceVariant)
@@ -181,23 +179,6 @@ struct BottomButtonTemp : View {
         }
     }
     
-}
-
-struct TopBar : View {
-
-
-    var body : some View {
-        VStack(spacing: 20){
-            HStack {
-                Text("Preferencias")
-                    .font(.largeTitle)
-                    .fontWeight(.bold)
-                    .foregroundStyle(Color.ferOnSurface)
-                Spacer()
-                NotificationBell()
-            }
-        }
-    }
 }
 
 struct InfoTable : View {

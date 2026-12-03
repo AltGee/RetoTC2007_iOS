@@ -21,14 +21,8 @@ struct NotificationsView: View {
                 }
                 ForEach(model.notifications.sections, id: \.title) { section in
                     VStack(alignment: .leading, spacing: 10) {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Rectangle()
-                                .fill(Color.ferPrimary)
-                                .frame(width: 24,height: 2)
-                            Text(section.title.uppercased())
-                                .font(.openSansSemiBold(12))
-                                .foregroundColor(Color.ferPrimary)
-                        }
+                        // Same section label as the rest of the app.
+                        SectionLabel(text: section.title)
                         ForEach(section.items) { item in
                             NotificationCardView(item: item) {
                                 // markRead returns the updated copy (isRead == true) for the sheet.
@@ -38,7 +32,8 @@ struct NotificationsView: View {
                     }
                 }
             }
-            .padding(.horizontal, 16)
+            // 20 points from the edge, same as every other screen.
+            .padding(.horizontal, 20)
             .padding(.vertical, 12)
         }
         .background(Color.ferBackground)
