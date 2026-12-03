@@ -47,6 +47,7 @@ struct AnnouncementsView: View {
             }
             .background(Color.ferBackground)
             .toolbar(.hidden, for: .navigationBar)
+            .withTabBar() // only on this first screen: the detail covers it
             .task(id: feed.type) {
                 await feed.load()
             }

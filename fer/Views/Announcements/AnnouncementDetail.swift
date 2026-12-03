@@ -55,7 +55,7 @@ struct AnnouncementDetailView: View {
                         .scaledFont(size: 24, weight: .bold)
                         .foregroundStyle(Color.ferOnSurface)
 
-                    Text(announcement.relativeDate)
+                    Text(announcement.fullDate)
                         .scaledFont(size: 14)
                         .foregroundStyle(Color.ferOnSurfaceVariant)
 

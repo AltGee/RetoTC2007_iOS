@@ -96,6 +96,7 @@ struct PreferenceView: View {
         }
         // Own top bar, so the system bar stays hidden (same as Inicio and Anuncios).
         .toolbar(.hidden, for: .navigationBar)
+        .withTabBar() // only on this first screen: notifications cover it
         }
     }
 }

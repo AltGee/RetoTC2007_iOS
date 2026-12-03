@@ -62,6 +62,7 @@ struct HomeView: View {
             }
             .background(Color.ferBackground)
             .toolbar(.hidden, for: .navigationBar)
+            .withTabBar() // only on this first screen: the detail covers it
             .task {
                 // Reads Firestore only the first time; coming back to the tab keeps the list.
                 await model.home.load()
@@ -105,7 +106,7 @@ struct FeaturedCard: View {
 
                 VStack(alignment: .leading, spacing: 6) {
 
-                    Text(announcement.relativeDate)
+                    Text(announcement.fullDate)
                         .scaledFont(size: 13)
                         .foregroundStyle(.white.opacity(0.8))
 

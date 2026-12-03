@@ -71,11 +71,32 @@ struct Post: Identifiable {
         return expiresAt > now
     }
 
-    // "hace 1 hora", "hace 1 semana"... like the mock data in the views
+   
     var relativeDate: String {
-        let formatter = RelativeDateTimeFormatter()
+        let seconds = Int(Date().timeIntervalSince(publishedAt))
+        let minutes = seconds / 60
+        let hours = minutes / 60
+        let days = hours / 24
+
+        if minutes < 1 { return "Ahora" }
+        if minutes < 60 { return "Hace \(minutes) min" }
+        if hours < 24 { return hours == 1 ? "Hace 1 hora" : "Hace \(hours) horas" }
+        if days < 30 { return days == 1 ? "Hace 1 día" : "Hace \(days) días" }
+
+        return exactDate
+    }
+
+    // The publish date itself, always in Spanish:
+    var exactDate: String {
+        let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "es_MX")
-        return formatter.localizedString(for: publishedAt, relativeTo: Date())
+        formatter.dateFormat = "d MMM yyyy"
+        return formatter.string(from: publishedAt)
+    }
+
+    // From 30 days on relativeDate is already the exact date, so it isn't repeated.
+    var fullDate: String {
+        relativeDate == exactDate ? exactDate : "\(relativeDate) · \(exactDate)"
     }
 }
 

@@ -31,8 +31,9 @@ struct MainTabView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            FerTabBar(seleccion: $seleccion)
+            // Each tab's first screen draws FerTabBar itself (see TabBarInset.swift),
+            // so pushed screens slide over it.
+            .environment(\.selectedTab, $seleccion)
         }
         .task {
             await model.notifications.load()
