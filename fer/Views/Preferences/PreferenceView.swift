@@ -212,10 +212,16 @@ struct InfoTable : View {
                     .font(.title3)
                     .fontWeight(.semibold)
                     .foregroundStyle(Color.ferOnSurface)
-                InfoTableRow(icon: "globe", title: "Sitio web", secondary: "fer.org.mx")
-                InfoTableRow(icon: "phone", title: "Llamar", secondary: "(662) 212 - 1453")
-                InfoTableRow(icon: "globe", title: "Facebook", secondary: "fer.org.mx")
-                InfoTableRow(icon: "globe", title: "Instagram", secondary: "@fundacionespososrodriguez")
+                // Each row opens its link: the web ones in Safari (or the Facebook/Instagram app
+                // if installed) and "tel:" in the Phone app. The URLs come from fer.org.mx.
+                InfoTableRow(icon: "globe", title: "Sitio web", secondary: "fer.org.mx",
+                             url: URL(string: "https://fer.org.mx/")!)
+                InfoTableRow(icon: "phone", title: "Llamar", secondary: "(662) 212 - 1453",
+                             url: URL(string: "tel:6622121453")!)
+                InfoTableRow(icon: "globe", title: "Facebook", secondary: "fer.org.mx",
+                             url: URL(string: "https://www.facebook.com/fer.org.mx/")!)
+                InfoTableRow(icon: "globe", title: "Instagram", secondary: "@fundacionespososrodriguez",
+                             url: URL(string: "https://www.instagram.com/fundacionespososrodriguez/")!)
             }
             .padding()
         }
@@ -226,10 +232,13 @@ struct InfoTableRow : View {
     let icon : String
     let title : String
     let secondary : String
-    
+    let url : URL   // Where the row takes you when tapped.
+
     var body : some View {
         Divider()
             .overlay(Color.ferOutlineVariant)
+        // Link opens the URL with the system (Safari, Phone, or the matching app).
+        Link(destination: url) {
         HStack {
             Image(systemName: icon)
                 .font(.system(size: 20))
@@ -249,7 +258,10 @@ struct InfoTableRow : View {
             Image(systemName: "link")
                 .font(.system(size: 20))
                 .foregroundStyle(Color.ferOnSurfaceVariant)
-            
+
+        }
+        // Makes the empty space of the row (the Spacer) tappable too.
+        .contentShape(Rectangle())
         }
     }
 }
