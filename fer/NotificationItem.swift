@@ -8,7 +8,7 @@
 import Foundation
 
 struct NotificationItem: Identifiable, Hashable {
-    let id: UUID = UUID()
+    var id: String = UUID().uuidString
     let sectionTitle: String
     let title: String
     let message: String

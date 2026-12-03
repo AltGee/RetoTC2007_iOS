@@ -10,7 +10,8 @@ import SwiftUI
 struct AnnouncementDetailView: View {
 
     let announcement: Post
-    private let repository = AppRepository()
+    @Environment(AppModel.self) private var model
+    @State private var didRegisterView = false
 
     @Environment(\.dismiss) private var dismiss
 
@@ -104,7 +105,9 @@ struct AnnouncementDetailView: View {
         }
         .toolbar(.hidden, for: .navigationBar)
         .task {
-            try? await repository.registerView(postId: announcement.id)
+            guard !didRegisterView else { return }
+            didRegisterView = true
+            await model.registerView(postID: announcement.id)
         }
     }
 }
@@ -122,4 +125,5 @@ struct AnnouncementDetailView: View {
             attachments: []
         )
     )
+        .environment(AppModel(repository: PreviewRepository()))
 }

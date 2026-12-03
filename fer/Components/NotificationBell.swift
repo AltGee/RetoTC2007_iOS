@@ -10,25 +10,19 @@ import SwiftUI
 
 struct NotificationBell: View {
 
-    // The shared list of notifications (it lives in MainTabView).
-    @Binding var notifications: [NotificationItem]
-
-    // True when at least one notification has not been read yet.
-    var hasUnread: Bool {
-        notifications.contains { !$0.isRead }
-    }
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         NavigationLink {
-            NotificationsView(items: $notifications)
+            NotificationsView()
                 .navigationTitle("Notificaciones")
                 .navigationBarTitleDisplayMode(.inline)
         } label: {
             // "bell.badge" shows a small dot when there is something new.
-            Image(systemName: hasUnread ? "bell.badge" : "bell")
+            Image(systemName: model.notifications.hasUnread ? "bell.badge" : "bell")
                 .font(.title2)
                 .foregroundStyle(Color.ferOnSurface)
         }
-        .accessibilityLabel(hasUnread ? "Notificaciones, hay nuevas" : "Notificaciones")
+        .accessibilityLabel(model.notifications.hasUnread ? "Notificaciones, hay nuevas" : "Notificaciones")
     }
 }

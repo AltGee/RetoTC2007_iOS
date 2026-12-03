@@ -9,8 +9,6 @@ struct PreferenceView: View {
     let showDummtTopBar : Bool
     let showDummyBottomBar : Bool
 
-    // Shared notifications, used by the bell in the top bar.
-    @Binding var notifications: [NotificationItem]
     
     @State private var notificationsEnabled = true
     
@@ -25,7 +23,6 @@ struct PreferenceView: View {
     
     var body: some View {
         
-        // let bg = Color(red: 235/255, green: 235/255, blue: 235/255)
 
         // Needed so the bell can open NotificationsView.
         NavigationStack {
@@ -38,7 +35,7 @@ struct PreferenceView: View {
                 
                 // Top Bar
                 if showDummtTopBar {
-                    TopBar(notifications: $notifications)
+                    TopBar()
                 }
                 
                 // Main Content
@@ -189,8 +186,6 @@ struct BottomButtonTemp : View {
 
 struct TopBar : View {
 
-    // Shared notifications, passed down from PreferenceView.
-    @Binding var notifications: [NotificationItem]
 
     var body : some View {
         VStack(spacing: 20){
@@ -199,7 +194,7 @@ struct TopBar : View {
                     .font(.largeTitle)
                     .fontWeight(.bold)
                 Spacer()
-                NotificationBell(notifications: $notifications)
+                NotificationBell()
             }
         }
     }
@@ -256,5 +251,6 @@ struct InfoTableRow : View {
 }
 
 #Preview {
-    PreferenceView(showDummtTopBar: true, showDummyBottomBar: true, notifications: .constant(NotificationItem.samples))
+    PreferenceView(showDummtTopBar: true, showDummyBottomBar: true)
+        .environment(AppModel(repository: PreviewRepository()))
 }

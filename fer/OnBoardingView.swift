@@ -128,4 +128,5 @@ private func polygon(_ points: [CGPoint]) -> Path {
 
 #Preview {
     ContentView()
+        .environment(AppModel(repository: PreviewRepository()))
 }

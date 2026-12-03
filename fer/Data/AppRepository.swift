@@ -8,16 +8,15 @@
 import Foundation
 import FirebaseFirestore
 
-class AppRepository {
+final class AppRepository: FerRepository {
     private let db = Firestore.firestore()
 
-    // Max docs per query, keeps reads (and cost) low
+    // Max docs per query to keep reads and cost low.
     private let pageSize = 20
 
     // MARK: Posts
 
     // Always filter by status == "published" or the rules reject the query
-    // Uses the same indexes as Android: status+publishedAt and status+type+publishedAt
     func getPosts(type: PostType? = nil) async throws -> [Post] {
         var query: Query = db.collection("publications")
             .whereField("status", isEqualTo: "published")
@@ -33,7 +32,7 @@ class AppRepository {
         let now = Date()
         return snapshot.documents
             .compactMap { toPost($0) }
-            .filter { $0.isActive(now: now) } // in case the panel hasn't marked them as expired yet
+            .filter { $0.isActive(now: now) }
     }
 
     func getPost(id: String) async throws -> Post? {

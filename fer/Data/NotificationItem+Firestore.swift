@@ -2,8 +2,7 @@
 //  NotificationItem+Firestore.swift
 //  fer
 //
-//  Turns a FerNotification (Firestore) into a NotificationItem (what the views use).
-//
+
 
 import Foundation
 
@@ -11,6 +10,7 @@ extension NotificationItem {
 
     init(from notification: FerNotification) {
         self.init(
+            id: notification.id,
             sectionTitle: NotificationItem.sectionTitle(for: notification.date),
             title: notification.title,
             message: notification.message,

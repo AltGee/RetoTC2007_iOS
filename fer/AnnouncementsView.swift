@@ -2,13 +2,10 @@
 import SwiftUI
 
 struct AnnouncementsView: View {
-    @State private var selection = 0
-    @State private var posts: [Post] = []
-    private let repository = AppRepository()
-
-    @Binding var notifications: [NotificationItem]
+    @Environment(AppModel.self) private var model
 
     var body: some View {
+        @Bindable var feed = model.announcements
         NavigationStack {
             VStack(spacing: 0) {
                 HStack {
@@ -18,20 +15,24 @@ struct AnnouncementsView: View {
 
                     Spacer()
 
-                    NotificationBell(notifications: $notifications)
+                    NotificationBell()
                 }
                 .padding()
 
-                Picker("Opciones", selection: $selection) {
-                    Text("Becarios").tag(0)
-                    Text("Aspirantes").tag(1)
+                Picker("Opciones", selection: $feed.type) {
+                    Text("Becarios").tag(PostType.scholarship)
+                    Text("Aspirantes").tag(PostType.applicants)
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal)
 
                 ScrollView {
                     VStack(spacing: 20) {
-                        ForEach( posts ) { anuncio in
+                        // Loading / error (with "Reintentar") / empty message.
+                        FeedStatus(state: feed.state, isEmpty: feed.posts.isEmpty) {
+                            await feed.load(force: true)
+                        }
+                        ForEach(feed.posts) { anuncio in
                             NavigationLink {
                                 AnnouncementDetailView(announcement: anuncio)
                             } label: {
@@ -44,23 +45,16 @@ struct AnnouncementsView: View {
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
-            .task (id: selection) {
-                await loadPosts()
+            .task(id: feed.type) {
+                await feed.load()
             }
         }
     }
 
-    func loadPosts() async {
-        let type: PostType = selection == 0 ? .scholarship : .applicants
-        do {
-            posts = try await repository.getPosts(type: type)
-        } catch {
-            print("Error loading posts: \(error)")
-            posts = []
-        }
-    }
+
 }
 
 #Preview {
-    AnnouncementsView(notifications: .constant(NotificationItem.samples))
+    AnnouncementsView()
+        .environment(AppModel(repository: PreviewRepository()))
 }

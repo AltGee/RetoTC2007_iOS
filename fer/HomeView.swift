@@ -6,10 +6,7 @@ import SwiftUI
 
 struct HomeView: View {
 
-    @State private var posts: [Post] = []
-    private let repository = AppRepository()
-
-    @Binding var notifications: [NotificationItem]
+    @Environment(AppModel.self) private var model
 
     var body: some View {
 
@@ -20,9 +17,13 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 20) {
 
                     header
+                    // Loading / error (with "Reintentar") / empty message.
+                    FeedStatus(state: model.home.state, isEmpty: model.home.posts.isEmpty) {
+                        await model.home.load(force: true)
+                    }
 
                     // The first one is the most recent: it gets featured.
-                    if let featured = posts.first {
+                    if let featured = model.home.featured {
 
                         SectionLabel(text: "Lo más reciente")
 
@@ -35,12 +36,12 @@ struct HomeView: View {
                     }
 
                     // The rest go in the list below.
-                    if posts.count > 1 {
+                    if !model.home.recent.isEmpty {
 
                         SectionLabel(text: "Publicaciones recientes")
                             .padding(.top, 12)
 
-                        ForEach(posts.dropFirst()) { announcement in
+                        ForEach(model.home.recent) { announcement in
                             NavigationLink {
                                 AnnouncementDetailView(announcement: announcement)
                             } label: {
@@ -56,11 +57,8 @@ struct HomeView: View {
             .background(Color.ferBackground)
             .toolbar(.hidden, for: .navigationBar)
             .task {
-                do {
-                    posts = try await repository.getPosts(type: .general)
-                } catch {
-                    print("Error loading posts: \(error)")
-                }
+                // Reads Firestore only the first time; coming back to the tab keeps the list.
+                await model.home.load()
             }
         }
     }
@@ -76,7 +74,7 @@ struct HomeView: View {
 
             Spacer()
 
-            NotificationBell(notifications: $notifications)
+            NotificationBell()
         }
         .padding(.top, 8)
     }
@@ -207,5 +205,6 @@ struct HomeCard: View {
 }
 
 #Preview {
-    HomeView(notifications: .constant(NotificationItem.samples))
+    HomeView()
+        .environment(AppModel(repository: PreviewRepository()))
 }
