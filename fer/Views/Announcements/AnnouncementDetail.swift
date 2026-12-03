@@ -59,11 +59,23 @@ struct AnnouncementDetailView: View {
                         .scaledFont(size: 14)
                         .foregroundStyle(Color.ferOnSurfaceVariant)
 
-                    Text(announcement.description)
+                    Text(announcement.bodyText)
                         .scaledFont(size: 19)
                         .foregroundStyle(Color.ferOnSurface)
                         .lineSpacing(7)
                         .padding(.top, 8)
+
+                    // Attached files (only if the post has any). Each row opens its link.
+                    if !announcement.attachments.isEmpty {
+                        VStack(alignment: .leading, spacing: 12) {
+                            SectionLabel(text: announcement.attachments.count == 1 ? "Archivo adjunto" : "Archivos adjuntos")
+
+                            ForEach(announcement.attachments, id: \.url) { attachment in
+                                AttachmentRow(attachment: attachment)
+                            }
+                        }
+                        .padding(.top, 16)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)
@@ -92,7 +104,7 @@ struct AnnouncementDetailView: View {
                 Spacer()
 
                 ShareLink(
-                    item: "\(announcement.title)\n\n\(announcement.description)"
+                    item: announcement.shareText
                 ) {
                     Image(systemName: "square.and.arrow.up")
                         .font(.system(size: 20))

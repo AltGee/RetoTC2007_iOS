@@ -114,7 +114,7 @@ struct FeaturedCard: View {
                         .foregroundStyle(.white)
                         .multilineTextAlignment(.leading)
 
-                    Text(announcement.description)
+                    Text(announcement.bodyText)
                         .scaledFont(size: 15)
                         .foregroundStyle(.white.opacity(0.85))
                         .lineLimit(2)

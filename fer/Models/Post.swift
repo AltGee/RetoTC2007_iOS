@@ -45,6 +45,26 @@ struct Post: Identifiable {
     let expiresAt: Date?    // nil = never expires
     let attachments: [Attachment]
 
+    // Description without the links of its attachments. The web panel pastes those
+    // links into the text too, but the app already shows them as file cards.
+    var bodyText: String {
+        var text = description
+        for attachment in attachments where !attachment.url.isEmpty {
+            text = text.replacingOccurrences(of: attachment.url, with: "")
+        }
+        return text.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    // Text sent by the share button: title, body and, at the end, the link of each
+    // attached file with its name ("formulario: https://...").
+    var shareText: String {
+        var text = "\(title)\n\n\(bodyText)"
+        for attachment in attachments where !attachment.url.isEmpty {
+            text += "\n\n\(attachment.name): \(attachment.url)"
+        }
+        return text
+    }
+
     // A post stays visible until its expiry date
     func isActive(now: Date = Date()) -> Bool {
         guard let expiresAt = expiresAt else { return true }

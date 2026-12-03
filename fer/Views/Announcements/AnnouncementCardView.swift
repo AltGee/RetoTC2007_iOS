@@ -31,7 +31,7 @@ struct AnnouncementCardView: View {
                     .foregroundStyle(Color.ferOnSurfaceVariant)
             }
 
-            Text(announcement.description)
+            Text(announcement.bodyText)
                 .scaledFont(size: 15)
                 .foregroundStyle(Color.ferOnSurfaceVariant)
                 .lineLimit(3)
