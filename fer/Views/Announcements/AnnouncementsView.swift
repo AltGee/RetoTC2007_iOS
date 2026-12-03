@@ -49,6 +49,10 @@ struct AnnouncementsView: View {
                     // Centered column on big screens (iPad, landscape).
                     .readableWidth()
                 }
+                // Pull down to read Firestore again (the list stays while it loads).
+                .refreshable {
+                    await feed.refresh()
+                }
             }
             .background(Color.ferBackground)
             .toolbar(.hidden, for: .navigationBar)

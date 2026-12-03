@@ -44,11 +44,13 @@ struct NotificationCardView: View {
                 }
                 
                 VStack (alignment: .leading, spacing: 4) {
-                    HStack(alignment: .center, spacing: 6) {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        // Up to 2 lines, so long titles are read whole instead of cut with "…".
                         Text(item.title)
                             .scaledFont(size: 15, weight: .bold)
                             .foregroundColor(Color.ferOnSurface)
-                            .lineLimit(1)
+                            .lineLimit(2)
+                            .multilineTextAlignment(.leading)
                         
                         Spacer()
                         

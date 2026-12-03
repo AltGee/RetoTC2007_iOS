@@ -6,7 +6,10 @@ struct ContentView: View {
     private var onboardingCompleted = false
     
     @State private var paso = 0
-    
+
+    // Shared model: the onboarding sets which tab Anuncios opens on.
+    @Environment(AppModel.self) private var model
+
     var body: some View {
         if onboardingCompleted {
             MainTabView()
@@ -21,16 +24,13 @@ struct ContentView: View {
         } else {
             // Step 3: notifications. Its two buttons end the onboarding.
             NotificationsPermissionView {
+                // AppModel was created before the interests were chosen, so Anuncios
+                // picks its first tab again now (Aspirantes if the user only follows Aspirantes).
+                model.announcements.type = Interests.preferredAnnouncementsType()
                 onboardingCompleted = true
             }
         }
     }
-}
-
-extension Font {
-    static let ferHeadlineMedium = Font.custom("OpenSans-Bold", size: 26)
-    static let ferBodyLarge      = Font.custom("OpenSans-Regular", size: 16)
-    static let ferLabelLarge     = Font.custom("OpenSans-SemiBold", size: 14)
 }
 
 struct WelcomeView: View {
@@ -47,22 +47,22 @@ struct WelcomeView: View {
                 Spacer().frame(height: 48)
 
                 Text("Toda la información de la Fundación, en un solo lugar")
-                    .font(.ferHeadlineMedium)
+                    // scaledFont: grows with the text size of the phone and of Preferencias.
+                    .scaledFont(size: 26, weight: .bold)
                     .lineSpacing(8)
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)
-                    .bold()
             
                 Spacer().frame(height: 12)
                 Text("Avisos, convocatorias y fechas importantes, directo en tu celular.")
-                    .font(.ferBodyLarge)
+                    .scaledFont(size: 16)
                     .lineSpacing(10)
                     .foregroundStyle(.white.opacity(0.85))
                     .multilineTextAlignment(.center)
                 Spacer()
                 Button(action: onStart) {
                     Text("Comenzar")
-                        .font(.ferLabelLarge)
+                        .scaledFont(size: 14, weight: .semibold)
                         .foregroundStyle(Color.ferNavy)
                         .frame(maxWidth: .infinity)
                         .frame(height: 56)
@@ -83,6 +83,10 @@ struct LogoView: View {
         Image("logo_fer")
             .resizable()
             .scaledToFit()
+            // The logo has its own square blue background: rounded corners and a soft
+            // shadow make it look like a card on purpose, instead of a box.
+            .clipShape(RoundedRectangle(cornerRadius: 28))
+            .shadow(color: .black.opacity(0.25), radius: 16, y: 8)
     }
 }
 

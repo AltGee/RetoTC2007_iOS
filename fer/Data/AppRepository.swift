@@ -38,7 +38,10 @@ final class AppRepository: FerRepository {
     func getPost(id: String) async throws -> Post? {
         let doc = try await db.collection("publications").document(id).getDocument()
         guard doc.get("status") as? String == "published" else { return nil }
-        return toPost(doc)
+        // An expired post is not shown either (same rule as the lists in getPosts),
+        // so an old notification says "ya no está disponible" instead of opening it.
+        guard let post = toPost(doc), post.isActive(now: Date()) else { return nil }
+        return post
     }
 
     // Call once when a post is opened: views +1 and viewsByMonth +1 in the same write

@@ -3,9 +3,14 @@
 //
 
 import SwiftUI
+import UserNotifications
 
 struct PreferenceView: View {
-    
+
+    // True when the user turned on "Notificaciones push" but iOS has them blocked:
+    // shows an alert that takes them to Settings.
+    @State private var showBlockedAlert = false
+
     let showDummtTopBar : Bool
     let showDummyBottomBar : Bool
 
@@ -55,7 +60,7 @@ struct PreferenceView: View {
                         SettingField(title: "Notificaciones push", description: "Recibe avisos directamente en tu celular.", isOn: $notificationsEnabled)
                         
                         SettingHeadline(title: "Temas de interés", description: "Selecciona qué publicaciones te interesan")
-                        SettingField(title: "Anuncios para becarios", description: "Renovaciónes, requisitos y recordatorios", isOn: $anunciosBecarios)
+                        SettingField(title: "Anuncios para becarios", description: "Renovaciones, requisitos y recordatorios", isOn: $anunciosBecarios)
                         SettingField(title: "Anuncios para aspirantes", description: "Convocatorias y procesos de solicitud", isOn: $anunciosAspirantes)
                         SettingField(title: "Avisos generales", description: "Eventos y noticias de la fundación", isOn: $anunciosGenerales)
                         
@@ -77,7 +82,7 @@ struct PreferenceView: View {
                         
                         SettingField(title: "Reducir el movimiento", description: "Quita las animaciones que deslizan o agrandan elementos", isOn: $reducirMovimiento)
                         
-                        SettingHeadline(title: "Acerca de la fundación", description: "Conoce más de la fundación y siguenos en redes sociales")
+                        SettingHeadline(title: "Acerca de la fundación", description: "Conoce más de la fundación y síguenos en redes sociales")
                         
                             
                         InfoTable()
@@ -99,6 +104,34 @@ struct PreferenceView: View {
         // Own top bar, so the system bar stays hidden (same as Inicio and Anuncios).
         .toolbar(.hidden, for: .navigationBar)
         .withTabBar() // only on this first screen: notifications cover it
+        // Turning the push switch on asks iOS for permission (the alert only shows the first time).
+        .onChange(of: notificationsEnabled) { _, isOn in
+            if isOn {
+                Task { await askPermission() }
+            }
+        }
+        .alert("Notificaciones desactivadas", isPresented: $showBlockedAlert) {
+            Button("Abrir Configuración") {
+                // Opens this app's notification settings in iOS Settings.
+                if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+                    UIApplication.shared.open(url)
+                }
+            }
+            Button("Cancelar", role: .cancel) {}
+        } message: {
+            Text("Para recibir avisos, permite las notificaciones de FER Movil en Configuración.")
+        }
+        }
+    }
+
+    // If iOS doesn't allow notifications (the user said "No permitir" before), the switch
+    // goes back to off and the alert explains how to allow them.
+    private func askPermission() async {
+        let granted = (try? await UNUserNotificationCenter.current()
+            .requestAuthorization(options: [.alert, .badge, .sound])) ?? false
+        if !granted {
+            notificationsEnabled = false
+            showBlockedAlert = true
         }
     }
 }

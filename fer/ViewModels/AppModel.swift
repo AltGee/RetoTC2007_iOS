@@ -24,7 +24,8 @@ final class AppModel {
     init(repository: any FerRepository) {
         self.repository = repository
         home = FeedViewModel(type: .general, repository: repository)
-        announcements = FeedViewModel(type: .scholarship, repository: repository)
+        // Anuncios opens on Aspirantes if the user only follows Aspirantes (like Android).
+        announcements = FeedViewModel(type: Interests.preferredAnnouncementsType(), repository: repository)
         notifications = NotificationsViewModel(repository: repository)
     }
 

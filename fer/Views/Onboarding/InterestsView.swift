@@ -29,7 +29,7 @@ struct InterestsView: View {
         
         VStack (alignment:.leading, spacing:16 ){
             StepIndicator(total : 3,current : 1).padding(.bottom, 40)
-            Text("¿Que te interesa?")
+            Text("¿Qué te interesa?")
                 .font(.openSans(.largeTitle, weight: .bold))
                 .foregroundStyle(Color.ferOnSurface)
             Text("Elige al menos una opción. Recibirás avisos solo de lo que elijas y puedes cambiarlo después en Preferencias.")

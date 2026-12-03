@@ -11,6 +11,9 @@ import FirebaseCore
 
 @main
 struct ferApp: App {
+    // Push notifications need UIKit's app delegate (see PushNotifications.swift).
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
     @State private var model: AppModel
 
     // Theme chosen in Preferencias (Sistema / Claro / Oscuro). Same key as PreferenceView.
@@ -59,6 +62,8 @@ struct ferApp: App {
                 .task {
                     await model.registerOpen()
                 }
+                // Push topics follow the "Notificaciones push" switch and the interests.
+                .syncPushTopics()
         }
     }
 }

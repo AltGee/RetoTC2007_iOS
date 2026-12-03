@@ -66,6 +66,17 @@ final class FeedViewModel {
             state = .failed
         }
     }
+
+    // Pull to refresh: reads again but keeps the current list on screen while it waits
+    // (load(force:) would empty it and show the gray cards). If it fails, the old list stays.
+    func refresh() async {
+        let requestedType = type
+        guard let result = try? await repository.getPosts(type: requestedType),
+              !Task.isCancelled, type == requestedType else { return }
+        posts = result
+        loadedType = requestedType
+        state = .loaded
+    }
 }
 
 // MARK: - Notifications (the bell)
@@ -74,8 +85,13 @@ final class FeedViewModel {
 final class NotificationsViewModel {
     private let repository: any FerRepository
 
-    // Ids already read. They are kept here so a new load() doesn't mark them as unread again.
-    private var readIDs: Set<String> = []
+    // Ids already read. They are saved on the phone (UserDefaults), so they stay read
+    // after closing the app, and a new load() doesn't mark them as unread again.
+    // (The screen never shows this set directly, so SwiftUI doesn't need to watch it.)
+    @ObservationIgnored private var readIDs: Set<String> {
+        didSet { UserDefaults.standard.set(Array(readIDs), forKey: Self.readIDsKey) }
+    }
+    private static let readIDsKey = "readNotificationIds" // same name as in the Android app
 
     private(set) var items: [NotificationItem]
     private(set) var state = LoadState.loading
@@ -83,7 +99,8 @@ final class NotificationsViewModel {
     init(repository: any FerRepository, items: [NotificationItem] = []) {
         self.repository = repository
         self.items = items
-        readIDs = Set(items.filter(\.isRead).map(\.id))
+        let saved = UserDefaults.standard.stringArray(forKey: Self.readIDsKey) ?? []
+        readIDs = Set(saved).union(items.filter(\.isRead).map(\.id))
     }
 
     // True when at least one notification has not been read: the bell shows a dot.
@@ -127,6 +144,9 @@ final class NotificationsViewModel {
                 item.isRead = readIDs.contains(item.id) // keep what was already read
                 return item
             }
+            // Forget the ids of notifications that no longer come (deleted or too old), so the
+            // saved list doesn't grow forever. Only after a successful load, like Android.
+            readIDs.formIntersection(items.map(\.id))
             state = .loaded
         } catch {
             if !Task.isCancelled { state = .failed }

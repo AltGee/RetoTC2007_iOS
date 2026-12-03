@@ -70,6 +70,12 @@ struct HomeView: View {
                 .readableWidth()
             }
             .background(Color.ferBackground)
+            // Pull down to read Firestore again (the list stays while it loads).
+            .refreshable {
+                await model.home.refresh()
+            }
+            // The cards no longer scroll under the clock and the battery.
+            .statusBarBackground()
             .toolbar(.hidden, for: .navigationBar)
             .withTabBar() // only on this first screen: the detail covers it
             .task {
@@ -92,15 +98,20 @@ struct FeaturedCard: View {
         Color.clear
             .frame(maxWidth: .infinity)
             .frame(height: 300)
-            .overlay(
-                AsyncImage(url: URL(string: announcement.linkImg ?? "")) { image in
-                    image
-                        .resizable()
-                        .scaledToFill()
-                } placeholder: {
-                    Color.ferPrimary.opacity(0.2)
+            .overlay {
+                if let link = announcement.linkImg {
+                    AsyncImage(url: URL(string: link)) { image in
+                        image
+                            .resizable()
+                            .scaledToFill()
+                    } placeholder: {
+                        Color.ferPrimary.opacity(0.2)
+                    }
+                } else {
+                    // Post without a picture: the Fundación's blue, so it doesn't look like a missing image.
+                    Color.ferNavy
                 }
-            )
+            }
        
             .overlay(
                 LinearGradient(

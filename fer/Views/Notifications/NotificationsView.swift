@@ -54,6 +54,10 @@ struct NotificationsView: View {
             .readableWidth()
         }
         .background(Color.ferBackground)
+        // Pull down to read the notifications again.
+        .refreshable {
+            await model.notifications.load()
+        }
         .sheet(item: $selectedItem) { item in
             NotificationDetailSheet(item: item)
         }

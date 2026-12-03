@@ -24,18 +24,23 @@ struct AnnouncementDetailView: View {
 
             VStack(alignment: .leading, spacing: 0) {
 
-                GeometryReader { geometry in
-                    AsyncImage(url: URL(string: announcement.linkImg ?? "")) { image in
-                        image
-                            .resizable()
-                            .scaledToFill()
-                    } placeholder: {
-                        accentColor.opacity(0.3)
+                if let link = announcement.linkImg {
+                    GeometryReader { geometry in
+                        AsyncImage(url: URL(string: link)) { image in
+                            image
+                                .resizable()
+                                .scaledToFill()
+                        } placeholder: {
+                            accentColor.opacity(0.3)
+                        }
+                        .frame(width: geometry.size.width, height: 300)
+                        .clipped()
                     }
-                    .frame(width: geometry.size.width, height: 300)
-                    .clipped()
+                    .frame(height: 300)
+                } else {
+                    // Post without a picture: no empty block, just room for the back and share buttons.
+                    Color.clear.frame(height: 52)
                 }
-                .frame(height: 300)
                 
                 VStack(alignment: .leading, spacing: 16) {
 
@@ -85,7 +90,10 @@ struct AnnouncementDetailView: View {
             }
         }
         .background(backgroundColor)
-        .ignoresSafeArea(edges: .top)
+        // With a picture, it goes up behind the clock (edge to edge). Without one, the text
+        // starts below the status bar and doesn't scroll under it.
+        .ignoresSafeArea(edges: announcement.linkImg == nil ? [] : .top)
+        .statusBarBackground(isOn: announcement.linkImg == nil)
         .overlay(alignment: .top) {
 
             HStack {
